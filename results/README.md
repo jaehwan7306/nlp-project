@@ -2,7 +2,7 @@
 
 [프로젝트 개요](../README.md) · [연구 질문별 결과 보고서](../docs/RESEARCH_QUESTION_RESULTS.md) · [재현 명령](../docs/REPRODUCIBILITY.md)
 
-메인 실험 **Q0 대 Q17**과 후속 **Analysis 1의 Q8** 결과다. 모든 압축 조건은 ContractNLI Test **119문서·2,023문항**을 공유한다. Q0, Q17, Q8은 압축기에 미리 보여준 가설 수를 뜻한다.
+메인 실험 **Q0 대 Q17**, **Analysis 1의 Q8**, **Analysis 3의 근거 보존·오류 분석** 결과다. 모든 압축 조건은 ContractNLI Test **119문서·2,023문항**을 공유한다. Q0, Q17, Q8은 압축기에 미리 보여준 가설 수를 뜻한다.
 
 세 실행에 공통으로 사용한 원문과 Gold Evidence는 [공통 `dataset.json`](dataset.json)에 있다. 실제 압축문은 아래 실행별 `contexts.jsonl`의 `text`에 있다. [팀 분석에서 파일을 연결하는 방법](../docs/REPRODUCIBILITY.md#team-data)
 
@@ -52,10 +52,26 @@ Q8을 메인 실험의 Q0·Q17과 같은 문항에서 비교한다. 새 판단 �
 - [방법별 성능·신뢰구간](questions8/subset_effects.csv) · [가설별 변화](questions8/subset_hypothesis_effects.csv) · [보존율·시간·실패](questions8/subset_resources.csv)
 - [문서별 가설 배정](questions8/assignment.json) · [집계 설정](questions8/subset_analysis.json) · [기술 진단](questions8/diagnostics/technical_summary.json)
 
+<a id="analysis-3"></a>
+
+## Analysis 3 · Gold Evidence 보존과 오류
+
+**[근거 보존·오류 분석 보고서](evidence/report.md)**에서 메인 Q0·Q17의 동일 문항 비교, 근거 수준별 오답률, Q8 제공 여부별 변화와 생성형 사례를 확인할 수 있다. 팀원의 분석 노트북과 저장된 출력을 함께 보관했다.
+
+| 파일 | 내용 |
+|---|---|
+| [analysis3.ipynb](evidence/analysis3.ipynb) | 팀원이 전달한 원본 노트북, 실행 코드·저장 출력·그림·사례 |
+| [paired_preservation.csv](evidence/paired_preservation.csv) | Q0·Q17 동일 문항과 Q0·Q8 제공 여부별 평균 GEPR 변화 |
+| [preservation_errors.csv](evidence/preservation_errors.csv) | Full·Partial·None의 문항 수, 오답 수와 오답률 |
+| [original_correct_flips.csv](evidence/original_correct_flips.csv) | Original이 맞힌 문항의 압축 후 오답 전환율 |
+| [summary.json](evidence/summary.json) | 입력·노트북 해시, 집계 범위·제외, Q8 분모, Naive 전환, 상한 도달 기록 |
+
+CSV의 비율 열은 `0.30 = 30%`, `_pp` 열은 퍼센트포인트다. 근거 통계는 Gold 구절이 있고 상태가 정상인 문항을 사용해 전체 정확도와 분모가 다르다. Q0·Q17의 평균 GEPR은 추출형·일반 **87.64% → 64.57%**, 보존 우선 **88.48% → 64.80%**였다. 출력 분량도 함께 줄었다. [측정 방법과 해석 범위](evidence/report.md#scope)
+
 ## 출처와 후속 분석
 
 각 파일의 로컬 실행 경로, 원본과 공개본의 SHA256, 공개용 편집 내역은 manifest에 기록했다. JSONL은 저장소 전체를 내려받아 실행 폴더별로 읽을 수 있다. [결과 manifest](manifest.json) · [팀 분석에 필요한 파일](../docs/REPRODUCIBILITY.md#team-data)
 
 계약서 원문과 근거 주석의 출처는 Hitachi America, Ltd.의 **ContractNLI**다. 공개 스냅샷은 Koreeda와 Manning의 공식 Test에서 중복·라벨 불일치 문서 네 개를 제외하고 실험용 원문 단위를 추가한 버전이다. 원문과 근거의 문자 위치를 유지했다. 문맥 파일에는 이 원문과 실험 모델이 생성하거나 선택한 압축문이 들어 있다. [ContractNLI 논문](https://aclanthology.org/2021.findings-emnlp.164/) · [공식 데이터 출처](https://stanfordnlp.github.io/contract-nli/) · [데이터 라이선스 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-입력 내 근거 위치를 살피는 [Analysis 2](../design/EXPERIMENT_DESIGN.md#analysis-2)와 압축 후 근거를 대조하는 [Analysis 3](../design/EXPERIMENT_DESIGN.md#analysis-3)은 예정 단계다.
+입력 내 근거 위치를 살피는 [Analysis 2](../design/EXPERIMENT_DESIGN.md#analysis-2)는 예정 단계다. 완료한 [Analysis 3](evidence/report.md)은 저장된 압축문·예측과 Gold Evidence를 대조한 결과다.

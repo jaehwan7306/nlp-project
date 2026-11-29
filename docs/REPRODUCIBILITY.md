@@ -311,3 +311,7 @@ seed 42, 명시적 greedy, 패키지·리비전 고정은 재현을 돕지만 �
 Q0와 Q17을 분석할 때는 공통 `dataset.json` 하나와 두 실행의 `contexts.jsonl`을 구분해 가져오면 된다. 세 실행의 데이터 스냅샷은 같은 119문서를 담고 있다. 가설별 근거 ID는 `annotations[가설 ID].spans`에서 읽고, 문서의 `spans` 목록에서 원문의 시작·끝 문자 위치를 찾는다. 문맥은 같은 실행 안에서 `document`와 `condition`으로, 판단 기록은 여기에 `hypothesis`까지 붙여 연결한다. 압축에 실패한 문맥은 `status`로 확인한다. 각 문맥·예측 파일의 로컬 출처와 해시는 [결과 manifest](../results/manifest.json)에 있다.
 
 **Analysis 2에서 Original 입력의 근거 위치만 볼 때는** 공통 `dataset.json`의 원문과 공개 CSV의 `condition=original` 행을 연결하면 된다. 공식 `data/test.json`을 사용할 때는 같은 공개 예측 행의 문서 ID로 119문서를 고른다. 전체 입력 토큰 위치를 계산할 때는 현재 가설을 포함한 판단 프롬프트와 고정 Qwen3 토크나이저를 사용한다. [판단 프롬프트](../contract_experiment/prompts.py) · [모델 리비전](model_revisions.json)
+
+**Analysis 3의 완료 결과는** [근거 보존·오류 보고서](../results/evidence/report.md)에 있다. [팀원 원본 노트북](../results/evidence/analysis3.ipynb)은 분석 코드와 저장된 출력·그림·사례를 포함한다. `preservation_errors.csv`는 근거 수준별 오답률, `original_correct_flips.csv`는 Original 정답의 오답 전환율, `paired_preservation.csv`는 같은 문항의 Q0·Q17 및 Q0·Q8 근거 보존 변화를 기록한다.
+
+노트북은 Python의 표준 라이브러리와 pandas·matplotlib로 완료한 결과를 읽는다. 실험 결과 URL은 커밋 `dc8840ba596c0aac72f1f8597c97009bb76ae64e`에 고정돼 있다. Gold 주석은 공식 ZIP URL에서 읽으므로 재실행 시 해당 119문서의 원문·문자 범위·정답을 공개 `dataset.json`과 대조한다. 공개 집계표는 검토에서 일치한 스냅샷으로 계산했다. 입력·노트북 SHA256, 분모와 실패 처리, 저장 출력 대조 내역은 [근거 분석 summary.json](../results/evidence/summary.json)에 있다.

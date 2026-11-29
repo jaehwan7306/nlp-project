@@ -1,0 +1,235 @@
+{
+  "analysis": "Analysis 3 · Gold Evidence Preservation and Error Analysis",
+  "documentation_date": "2026-11-30",
+  "source_commit": "dc8840ba596c0aac72f1f8597c97009bb76ae64e",
+  "teammate_report_url": "https://obvious-barge-c07.notion.site/Analysis-03-Evidence-Preservation-Error-Analysis-427c82577c008042ac6fe2b057bf8587",
+  "source_notebook": "results/evidence/analysis3.ipynb",
+  "source_notebook_sha256": "a4399899018d6f66ceefd9e33e61e965bb666e07669439d1eef2af496e344d33",
+  "source_notebook_copied_verbatim": true,
+  "saved_notebook_check": {
+    "preservation_error_rows": 18,
+    "original_correct_flip_rows": 18,
+    "all_checked_rows_match": true
+  },
+  "inputs": [
+    {
+      "path": "results/dataset.json",
+      "sha256": "99782de5d0f7f50c7aa736ffa5e31db8de4c56978d6327c5ed3cf9625d8e05c3"
+    },
+    {
+      "path": "results/main/contexts.jsonl",
+      "sha256": "0e043632ad951d3fd5faae96c741808057a5b4e10a10ba3ed9acd8a544b8d813"
+    },
+    {
+      "path": "results/main/predictions.csv",
+      "sha256": "ed2ff6dc315ebdc0313f07e666e91238314102017d8a98bdbdef7f920da615f3"
+    },
+    {
+      "path": "results/questions17/contexts.jsonl",
+      "sha256": "197e2ebe7c12f940a14e7a1302f16410344318c7c5d3ae0f5bb3ce31242fbb99"
+    },
+    {
+      "path": "results/questions17/predictions.csv",
+      "sha256": "1d8436ee86f0f750f063b768af4b8a13cc5fb06dd91800c2c5257e2cef767215"
+    },
+    {
+      "path": "results/questions8/contexts.jsonl",
+      "sha256": "f2015f13b88fc3c6b8e31dba13c0323108cdf5fcd1b6e8f95aa639050298f33c"
+    },
+    {
+      "path": "results/questions8/paired_predictions.csv",
+      "sha256": "f6b99ac403adc16cbd0138fbaae927c3a621ccf89cae5b94db2032a0f8f3aa06"
+    },
+    {
+      "path": "results/questions8/assignment.json",
+      "sha256": "7dbd0f43b0ac30ce138b186cabde31920551863fe56340faf3bd36cf71511804"
+    }
+  ],
+  "scope": {
+    "test_documents": 119,
+    "items_per_condition": 2023,
+    "unique_items_with_gold_evidence": 1157,
+    "items_without_gold_evidence": 866,
+    "candidate_extractive_item_condition_pairs": 6942,
+    "eligible_item_condition_pairs": 6911,
+    "excluded_item_condition_pairs": 31,
+    "original_correct_item_condition_pairs": 3511,
+    "original_wrong_item_condition_pairs": 3400,
+    "text_range_disagreements": 26
+  },
+  "exclusions": [
+    {
+      "arm": "Q0",
+      "condition": "extractive_general",
+      "document": "test:1",
+      "status": "compression_failed",
+      "evidence_items": 13
+    },
+    {
+      "arm": "Q8",
+      "condition": "extractive_general",
+      "document": "test:67",
+      "status": "compression_failed",
+      "evidence_items": 9
+    },
+    {
+      "arm": "Q8",
+      "condition": "extractive_priority",
+      "document": "test:67",
+      "status": "compression_failed",
+      "evidence_items": 9
+    }
+  ],
+  "metric": {
+    "name": "GEPR",
+    "unit": "fraction of fully contained gold spans per item",
+    "mean": "unweighted mean of item GEPR within the reported eligible set",
+    "range_convention": "half-open original character intervals [start, end)",
+    "selection": "merge overlapping or touching source_ranges before checking containment",
+    "None_level": "zero complete gold spans; a fragment or other evidence may remain",
+    "no_evidence_policy": "undefined GEPR, excluded from evidence statistics",
+    "failure_policy": "exclude failed pairs from evidence statistics; keep failures as wrong in Main"
+  },
+  "q8_notebook_groups": [
+    {
+      "condition": "extractive_general",
+      "q8_group": "provided",
+      "q8_valid_n": 944,
+      "q8_accuracy": 0.6059322033898306,
+      "q8_evidence_n": 547,
+      "q8_mean_gepr": 0.6486680595455733,
+      "paired_accuracy_n": 936,
+      "paired_q0_accuracy": 0.6292735042735043,
+      "paired_q8_accuracy": 0.6047008547008547,
+      "paired_accuracy_change_pp": -2.4572649572649596
+    },
+    {
+      "condition": "extractive_general",
+      "q8_group": "withheld",
+      "q8_valid_n": 1062,
+      "q8_accuracy": 0.5781544256120528,
+      "q8_evidence_n": 601,
+      "q8_mean_gepr": 0.5558236272878536,
+      "paired_accuracy_n": 1053,
+      "paired_q0_accuracy": 0.6182336182336182,
+      "paired_q8_accuracy": 0.5783475783475783,
+      "paired_accuracy_change_pp": -3.9886039886039892
+    },
+    {
+      "condition": "extractive_priority",
+      "q8_group": "provided",
+      "q8_valid_n": 944,
+      "q8_accuracy": 0.614406779661017,
+      "q8_evidence_n": 547,
+      "q8_mean_gepr": 0.6878471315400018,
+      "paired_accuracy_n": 944,
+      "paired_q0_accuracy": 0.621822033898305,
+      "paired_q8_accuracy": 0.614406779661017,
+      "paired_accuracy_change_pp": -0.741525423728806
+    },
+    {
+      "condition": "extractive_priority",
+      "q8_group": "withheld",
+      "q8_valid_n": 1062,
+      "q8_accuracy": 0.5875706214689266,
+      "q8_evidence_n": 601,
+      "q8_mean_gepr": 0.6345350342022555,
+      "paired_accuracy_n": 1062,
+      "paired_q0_accuracy": 0.6214689265536724,
+      "paired_q8_accuracy": 0.5875706214689266,
+      "paired_accuracy_change_pp": -3.3898305084745783
+    }
+  ],
+  "generation_caps": [
+    {
+      "arm": "Q0",
+      "condition": "generative_general",
+      "summaries": 119,
+      "max_tokens": 4,
+      "documents": [
+        "test:41",
+        "test:68",
+        "test:546",
+        "test:549"
+      ]
+    },
+    {
+      "arm": "Q0",
+      "condition": "generative_priority",
+      "summaries": 119,
+      "max_tokens": 0,
+      "documents": []
+    },
+    {
+      "arm": "Q8",
+      "condition": "generative_general",
+      "summaries": 119,
+      "max_tokens": 5,
+      "documents": [
+        "test:58",
+        "test:68",
+        "test:227",
+        "test:433",
+        "test:549"
+      ]
+    },
+    {
+      "arm": "Q8",
+      "condition": "generative_priority",
+      "summaries": 119,
+      "max_tokens": 1,
+      "documents": [
+        "test:58"
+      ]
+    },
+    {
+      "arm": "Q17",
+      "condition": "generative_general",
+      "summaries": 119,
+      "max_tokens": 3,
+      "documents": [
+        "test:58",
+        "test:227",
+        "test:591"
+      ]
+    },
+    {
+      "arm": "Q17",
+      "condition": "generative_priority",
+      "summaries": 119,
+      "max_tokens": 3,
+      "documents": [
+        "test:58",
+        "test:227",
+        "test:521"
+      ]
+    }
+  ],
+  "main_naive_transitions_by_gold": [
+    {
+      "gold": "Entailment",
+      "n": 941,
+      "wrong_to_correct": 127,
+      "correct_to_wrong": 84,
+      "net_correct_change": 43
+    },
+    {
+      "gold": "Contradiction",
+      "n": 216,
+      "wrong_to_correct": 24,
+      "correct_to_wrong": 13,
+      "net_correct_change": 11
+    },
+    {
+      "gold": "NotMentioned",
+      "n": 866,
+      "wrong_to_correct": 41,
+      "correct_to_wrong": 42,
+      "net_correct_change": -1
+    }
+  ],
+  "q8_general_flip_gap_pp_unrounded": 78.27074332557882,
+  "notebook_input_note": "The copied notebook downloads the official archive from an unpinned URL. The publication tables use results/dataset.json at source_commit; its 119 texts, spans and annotations were checked against that archive during review.",
+  "verification_scope": "Saved-output aggregation and representative source/context/prediction checks.",
+  "interpretation": "Descriptive association; context length and group composition are not controlled, and generated-summary cases do not estimate error frequencies."
+}

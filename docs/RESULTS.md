@@ -103,7 +103,9 @@ CI는 같은 문서의 17문항을 함께 추출하는 paired 문서 부트스�
 
 > 고정 17개 가설 목록 제공은 Naive의 판단 성능을 개선했지만, 다른 방법에서 일관된 개선은 나타나지 않았다. 추출형에서는 선택 분량과 Entailment Recall이 함께 감소했다. 질문 제공은 생성형의 원문 번호·본문 보존 등 출력 방식도 바꿨으므로, 같은 길이에서 관련 정보 선택 능력만 분리한 결과로 해석하지 않는다.
 
-후속 분석은 실제 모델 입력에서 근거 위치와 판단 성능의 관계를 살피고, 압축 후 Gold Evidence가 남아 있는지를 대조한다. [Analysis 2 · 입력 위치](../design/EXPERIMENT_DESIGN.md#analysis-2) · [Analysis 3 · 근거 보존](../design/EXPERIMENT_DESIGN.md#analysis-3)
+완료한 Analysis 3에서 Q0·Q17 동일 문항의 평균 Gold 근거 보존율은 추출형·일반 **87.64% → 64.57%**, 보존 우선 **88.48% → 64.80%**였다. 출력 분량과 근거가 함께 줄었고, 근거가 덜 남은 집단에서 오답이 더 자주 관찰됐다. 생성형의 조건·예외 누락과 의미 변경은 사례별로 대조했다. [Analysis 3 · 근거 보존과 오류](../results/evidence/report.md)
+
+실제 모델 입력에서 근거 위치와 판단 성능의 관계를 살피는 [Analysis 2](../design/EXPERIMENT_DESIGN.md#analysis-2)는 예정 단계다.
 
 ## 결과 출처와 재현 자료
 

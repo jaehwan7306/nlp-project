@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-11-16",
-  "documentation_updated_date": "2026-11-22",
+  "documentation_updated_date": "2026-11-30",
   "dataset": "ContractNLI",
   "documents": 119,
   "hypotheses_per_document": 17,
@@ -24,11 +24,11 @@
   "files": [
     {
       "path": "results/README.md",
-      "bytes": 5258,
-      "sha256": "67f72bc4f0f33c1595307d820deb147cca4d27d296472591854acbd9f22c47fc",
+      "bytes": 6763,
+      "sha256": "81f2d53736f6432868545886cffa8f97557602fa971b1352f9c1e57556e168ea",
       "source": null,
       "source_sha256": null,
-      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records."
+      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables."
     },
     {
       "path": "results/analysis/QUESTION_EFFECTS.md",
@@ -477,11 +477,70 @@
       "source": "runs/questions8/results/subset_resources.csv",
       "source_sha256": "ba339272a6ed9b4a6c1c7bbb7e64658d13ad2b938c4b4a5a6c0e685669c2479a",
       "transformation": "none"
+    },
+    {
+      "path": "results/evidence/analysis3.ipynb",
+      "bytes": 423704,
+      "sha256": "a4399899018d6f66ceefd9e33e61e965bb666e07669439d1eef2af496e344d33",
+      "source": "team-provided/analysis3.ipynb",
+      "source_sha256": "a4399899018d6f66ceefd9e33e61e965bb666e07669439d1eef2af496e344d33",
+      "transformation": "Byte-for-byte copy of the supplied teammate notebook including saved outputs."
+    },
+    {
+      "path": "results/evidence/original_correct_flips.csv",
+      "bytes": 1079,
+      "sha256": "ed019dda0d2cf234d572b3b887606884378e56c3d6b837d3ba2fdf534c27eb67",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
+    },
+    {
+      "path": "results/evidence/paired_preservation.csv",
+      "bytes": 908,
+      "sha256": "2b0965aaaa0ccdd045066964ea5f3264a8afe2ce497cfc4a4bdc8761e7dde11a",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
+    },
+    {
+      "path": "results/evidence/preservation_errors.csv",
+      "bytes": 1073,
+      "sha256": "b16fbd7373f3e3e0a916db12b66728f666f171c254a92640d76bbefda8145e63",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
+    },
+    {
+      "path": "results/evidence/report.md",
+      "bytes": 15659,
+      "sha256": "70f10c14f62cdc8b589d7943ea2e69074535c72deb9dceafd13f871ea7c270d6",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
+    },
+    {
+      "path": "results/evidence/summary.json",
+      "bytes": 7605,
+      "sha256": "082cf0ede7e40c6b5f560c0d19da979a9413900b16e4dff7ea139ddaa22d7871",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
     }
   ],
   "note": "Completed Test outputs from Q0, Q17 and Q8, the Q8 assignment, and one shared ContractNLI Test snapshot. Source and public hashes are recorded for all exported files.",
   "complete_test_results_published_date": "2026-11-22",
   "q8_prediction_records": 10115,
   "q8_paired_prediction_records": 8092,
-  "shared_dataset_path": "results/dataset.json"
+  "shared_dataset_path": "results/dataset.json",
+  "evidence_analysis": {
+    "published_date": "2026-11-30",
+    "source_commit": "dc8840ba596c0aac72f1f8597c97009bb76ae64e",
+    "report": "results/evidence/report.md",
+    "source_notebook": "results/evidence/analysis3.ipynb",
+    "source_notebook_sha256": "a4399899018d6f66ceefd9e33e61e965bb666e07669439d1eef2af496e344d33",
+    "summary": "results/evidence/summary.json",
+    "eligible_item_condition_pairs": 6911,
+    "original_correct_item_condition_pairs": 3511,
+    "unique_items_with_gold_evidence": 1157
+  }
 }
