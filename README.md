@@ -2,7 +2,9 @@
 
 **계약서를 압축하기 전에 판단할 질문을 알려 주면, 판단에 필요한 정보를 더 잘 남길 수 있을까?** 메인 실험은 **질문 없이 압축한 Q0**와 **질문 17개를 모두 보여준 Q17**을 비교한다. Analysis 1은 **질문 8개를 보여준 Q8**의 결과를 두 조건과 비교한다. 모든 조건은 ContractNLI 계약서 119개의 같은 17개 가설을 평가했다.
 
-[연구 질문별 결과 보고서](docs/RESEARCH_QUESTION_RESULTS.md) · [결과 파일과 그림](results/README.md) · [실험 설계](design/EXPERIMENT_DESIGN.md) · [재현 명령](docs/REPRODUCIBILITY.md) · [팀 분석에 필요한 파일](docs/REPRODUCIBILITY.md#team-data)
+**[최종 종합 보고서 · 메인 실험 및 추가 분석 1·2·3](docs/RESEARCH_QUESTION_RESULTS.md)** · [최종 결론](docs/RESEARCH_QUESTION_RESULTS.md#conclusions) · [연구의 한계](docs/RESEARCH_QUESTION_RESULTS.md#limitations)
+
+[결과 파일과 그림](results/README.md) · [실험 설계](design/EXPERIMENT_DESIGN.md) · [재현 명령](docs/REPRODUCIBILITY.md) · [팀 분석에 필요한 파일](docs/REPRODUCIBILITY.md#team-data)
 
 ## 주요 결과
 
@@ -50,7 +52,7 @@ flowchart TD
 
 | 위치 | 확인할 내용 |
 |---|---|
-| [docs/](docs/) | 연구 질문별 보고서, 재현 절차, 구현 규칙, 의사결정 |
+| [docs/](docs/) | 최종 종합 보고서, 재현 절차, 구현 규칙, 의사결정 |
 | [design/](design/) | 메인 실험과 Analysis 1·2·3의 설계·분석 방법 |
 | [results/](results/) | Q0·Q17·Q8의 집계표·문항별 예측·압축문, 공통 Gold Evidence와 근거 분석 결과 |
 | [contract_experiment/](contract_experiment/) · [run_experiment.py](run_experiment.py) | 데이터 감사·전처리, Dev, 공통 프롬프트와 평가 |

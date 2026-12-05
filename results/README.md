@@ -1,6 +1,6 @@
 # 공개 실험 결과
 
-[프로젝트 개요](../README.md) · [연구 질문별 결과 보고서](../docs/RESEARCH_QUESTION_RESULTS.md) · [재현 명령](../docs/REPRODUCIBILITY.md)
+[프로젝트 개요](../README.md) · [최종 종합 보고서](../docs/RESEARCH_QUESTION_RESULTS.md) · [최종 결론](../docs/RESEARCH_QUESTION_RESULTS.md#conclusions) · [연구의 한계](../docs/RESEARCH_QUESTION_RESULTS.md#limitations) · [재현 명령](../docs/REPRODUCIBILITY.md)
 
 메인 실험 **Q0 대 Q17**, **Analysis 1의 Q8**, **Analysis 2의 근거 앞배치**, **Analysis 3의 근거 보존·오류 분석** 결과다. 압축 조건은 ContractNLI Test **119문서·2,023문항**을 공유한다. Analysis 2의 압축 없는 직접 판단은 근거 주석이 있는 1,157문항을 비교한다. Q0, Q17, Q8은 압축기에 미리 보여준 가설 수를 뜻한다.
 

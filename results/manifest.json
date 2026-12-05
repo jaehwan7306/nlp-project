@@ -24,11 +24,11 @@
   "files": [
     {
       "path": "results/README.md",
-      "bytes": 8460,
-      "sha256": "ac77a363bbc105175125db5960c843daf95590bc2c8e7fd8ff95ae567af28ea0",
+      "bytes": 8591,
+      "sha256": "cf5540f39b387c68712f08c939ad76e61e15d77e8ca810a5ece0b6f5823a1817",
       "source": null,
       "source_sha256": null,
-      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables. Added completed Analysis 2 evidence-front report and checked aggregate tables."
+      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables. Added completed Analysis 2 evidence-front report and checked aggregate tables. Linked the final synthesis report, conclusions and limitations."
     },
     {
       "path": "results/analysis/QUESTION_EFFECTS.md",
@@ -626,5 +626,19 @@
     "union_conditions": 8,
     "matched_q8_assignment_documents": 119,
     "comparison_note": "Oracle front-order diagnosis; natural-versus-front compression comparisons use RTX 5070 and RTX 4070."
+  },
+  "final_report": {
+    "path": "docs/RESEARCH_QUESTION_RESULTS.md",
+    "sha256": "108d7a6184e0bf2997bb9f4276abc2a26340347284a762c8a07ffe48666affeb",
+    "updated_date": "2026-12-05",
+    "source_results_commit": "f143b1771ae21184886aa4561795c0a68009b592",
+    "included_stages": [
+      "Main",
+      "Analysis 1",
+      "Analysis 2",
+      "Analysis 3"
+    ],
+    "conclusions_anchor": "conclusions",
+    "limitations_anchor": "limitations"
   }
 }
