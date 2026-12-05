@@ -1,0 +1,50 @@
+{
+  "schema": "contractnli_evidence_position_results_v1",
+  "conditions": [
+    "original",
+    "gold_evidence_front"
+  ],
+  "items_with_evidence": 1157,
+  "metrics": [
+    {
+      "condition": "original",
+      "questions": 1157,
+      "accuracy": 0.5073465859982714,
+      "macro_f1": 0.3254548989457126,
+      "recall_entailment": 0.5834218916046758,
+      "recall_contradiction": 0.17592592592592593,
+      "recall_not_mentioned": null,
+      "invalid_predictions": 0,
+      "accuracy_ci_low": 0.4787216574083779,
+      "accuracy_ci_high": 0.5346358792184724,
+      "macro_f1_ci_low": 0.29698252953623183,
+      "macro_f1_ci_high": 0.35338082418890215
+    },
+    {
+      "condition": "gold_evidence_front",
+      "questions": 1157,
+      "accuracy": 0.5669835782195333,
+      "macro_f1": 0.3482010746564452,
+      "recall_entailment": 0.6524973432518597,
+      "recall_contradiction": 0.19444444444444445,
+      "recall_not_mentioned": null,
+      "invalid_predictions": 0,
+      "accuracy_ci_low": 0.5403665700949621,
+      "accuracy_ci_high": 0.5925933515482695,
+      "macro_f1_ci_low": 0.3228633945555393,
+      "macro_f1_ci_high": 0.373764076819795
+    }
+  ],
+  "paired_delta_gold_evidence_front_minus_original": {
+    "accuracy_ci_95": [
+      0.037282132693861374,
+      0.08268766558728285
+    ],
+    "macro_f1_ci_95": [
+      0.0017335840862495822,
+      0.04430114044825712
+    ],
+    "bootstrap": "paired by document, 10,000 resamples where set in config, seed from config"
+  },
+  "interpretation": "Gold Evidence determines the front-order intervention; report as an oracle-position condition."
+}

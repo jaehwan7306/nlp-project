@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-11-16",
-  "documentation_updated_date": "2026-11-30",
+  "documentation_updated_date": "2026-12-05",
   "dataset": "ContractNLI",
   "documents": 119,
   "hypotheses_per_document": 17,
@@ -24,11 +24,11 @@
   "files": [
     {
       "path": "results/README.md",
-      "bytes": 6763,
-      "sha256": "81f2d53736f6432868545886cffa8f97557602fa971b1352f9c1e57556e168ea",
+      "bytes": 8460,
+      "sha256": "ac77a363bbc105175125db5960c843daf95590bc2c8e7fd8ff95ae567af28ea0",
       "source": null,
       "source_sha256": null,
-      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables."
+      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables. Added completed Analysis 2 evidence-front report and checked aggregate tables."
     },
     {
       "path": "results/analysis/QUESTION_EFFECTS.md",
@@ -525,6 +525,78 @@
       "source": null,
       "source_sha256": null,
       "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
+    },
+    {
+      "path": "results/position/direct_metrics.csv",
+      "bytes": 542,
+      "sha256": "a772ac058fec9dcb36c14d5a428725671c6df82b18245bea2c0abcfe0cfecded",
+      "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/test/metrics.csv",
+      "source_sha256": "a772ac058fec9dcb36c14d5a428725671c6df82b18245bea2c0abcfe0cfecded",
+      "transformation": "Byte-for-byte copy of a completed teammate aggregate."
+    },
+    {
+      "path": "results/position/direct_report.json",
+      "bytes": 1613,
+      "sha256": "2b926226d28dcb4e795bc5f183fbb70ef69be2ed901dc2fc236e0c8927d71b40",
+      "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/test/report.json",
+      "source_sha256": "2b926226d28dcb4e795bc5f183fbb70ef69be2ed901dc2fc236e0c8927d71b40",
+      "transformation": "Byte-for-byte copy of a completed teammate aggregate."
+    },
+    {
+      "path": "results/position/order_effects.csv",
+      "bytes": 1743,
+      "sha256": "5b0e583e2e861a2064a9c17d894f5ae6e65b223bb72034e4a23c38c1c53462db",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Report or CPU aggregation of completed Analysis 2 predictions and published natural-order results; provenance and definitions are in results/position/summary.json."
+    },
+    {
+      "path": "results/position/paired_document_counts.csv",
+      "bytes": 42246,
+      "sha256": "3a1212ecb4c0746ea358897533d47a65539edf41b1ee27c3ae8db814a7198e44",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Report or CPU aggregation of completed Analysis 2 predictions and published natural-order results; provenance and definitions are in results/position/summary.json."
+    },
+    {
+      "path": "results/position/report.md",
+      "bytes": 15238,
+      "sha256": "73e8f06e44be12b4a6fd13047614d891906a982afbed0e6f03c1530a627eb8d1",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Report or CPU aggregation of completed Analysis 2 predictions and published natural-order results; provenance and definitions are in results/position/summary.json."
+    },
+    {
+      "path": "results/position/summary.json",
+      "bytes": 19033,
+      "sha256": "239e3ff843e75fe1c870574f608a603448eb73f1d1f3734a5a329dd5e6907496",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Report or CPU aggregation of completed Analysis 2 predictions and published natural-order results; provenance and definitions are in results/position/summary.json."
+    },
+    {
+      "path": "results/position/union_metrics.csv",
+      "bytes": 2064,
+      "sha256": "9338c77b5c00f867f7c8aa27180b26e136ae2da7a5c562cd55befffd2321d989",
+      "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/metrics.csv",
+      "source_sha256": "9338c77b5c00f867f7c8aa27180b26e136ae2da7a5c562cd55befffd2321d989",
+      "transformation": "Byte-for-byte copy of a completed teammate aggregate."
+    },
+    {
+      "path": "results/position/union_question_effects.csv",
+      "bytes": 3174,
+      "sha256": "8f7128a4be8dfab170360a027468d41c49ccabfb0b683fc346b339fa201fbc75",
+      "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/effects.csv",
+      "source_sha256": "8f7128a4be8dfab170360a027468d41c49ccabfb0b683fc346b339fa201fbc75",
+      "transformation": "Byte-for-byte copy of a completed teammate aggregate."
+    },
+    {
+      "path": "results/position/union_resources.csv",
+      "bytes": 1349,
+      "sha256": "00f4b8a153949a247ac4816059564c6cfabdae8abedf46ac8749f379048e622f",
+      "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/resources.csv",
+      "source_sha256": "00f4b8a153949a247ac4816059564c6cfabdae8abedf46ac8749f379048e622f",
+      "transformation": "Byte-for-byte copy of a completed teammate aggregate."
     }
   ],
   "note": "Completed Test outputs from Q0, Q17 and Q8, the Q8 assignment, and one shared ContractNLI Test snapshot. Source and public hashes are recorded for all exported files.",
@@ -542,5 +614,17 @@
     "eligible_item_condition_pairs": 6911,
     "original_correct_item_condition_pairs": 3511,
     "unique_items_with_gold_evidence": 1157
+  },
+  "position_analysis": {
+    "published_date": "2026-12-05",
+    "report": "results/position/report.md",
+    "summary": "results/position/summary.json",
+    "source_archive_sha256": "d9a17d9fb34196949e0da0791829bd500c66f406c3041d9f491602b7116acda0",
+    "natural_results_commit": "ffec8eaa75f462985f16099b5943e537289b098c",
+    "direct_evidence_items": 1157,
+    "union_questions_per_condition": 2023,
+    "union_conditions": 8,
+    "matched_q8_assignment_documents": 119,
+    "comparison_note": "Oracle front-order diagnosis; natural-versus-front compression comparisons use RTX 5070 and RTX 4070."
   }
 }

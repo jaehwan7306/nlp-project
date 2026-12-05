@@ -1,0 +1,502 @@
+{
+  "analysis": "Analysis 2 · Gold Evidence front-order intervention",
+  "publication_date": "2026-12-05",
+  "natural_results_commit": "ffec8eaa75f462985f16099b5943e537289b098c",
+  "source_archive": {
+    "filename": "nlp-project-main.zip",
+    "bytes": 12136475,
+    "sha256": "d9a17d9fb34196949e0da0791829bd500c66f406c3041d9f491602b7116acda0"
+  },
+  "source_report_url": "https://app.notion.com/p/Lost-in-the-middle-4282a1511c07802ca8defb0738ad0c73?source=copy_link",
+  "archive_inputs": [
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/test/predictions.csv",
+      "bytes": 414569,
+      "sha256": "aa33ff14364da3cfd4504e2b8ecadf40a5a7022124968a8382a9491efaec6dc8"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/test/report.json",
+      "bytes": 1613,
+      "sha256": "2b926226d28dcb4e795bc5f183fbb70ef69be2ed901dc2fc236e0c8927d71b40"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/test/metrics.csv",
+      "bytes": 542,
+      "sha256": "a772ac058fec9dcb36c14d5a428725671c6df82b18245bea2c0abcfe0cfecded"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/test/runtime_judge.json",
+      "bytes": 8793,
+      "sha256": "07613b5103e0ac59c56ce9dc7eae51746a37cb1060cd7ace4f6beb5e15e9ef32"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/predictions.csv",
+      "bytes": 2928473,
+      "sha256": "b8415811e6b47f1140ff6c195c5802401eb1d681bc368c72316e93094a7e1ded"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/metrics.csv",
+      "bytes": 2064,
+      "sha256": "9338c77b5c00f867f7c8aa27180b26e136ae2da7a5c562cd55befffd2321d989"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/effects.csv",
+      "bytes": 3174,
+      "sha256": "8f7128a4be8dfab170360a027468d41c49ccabfb0b683fc346b339fa201fbc75"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/resources.csv",
+      "bytes": 1349,
+      "sha256": "00f4b8a153949a247ac4816059564c6cfabdae8abedf46ac8749f379048e622f"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/assignment.json",
+      "bytes": 19108,
+      "sha256": "7dbd0f43b0ac30ce138b186cabde31920551863fe56340faf3bd36cf71511804"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/dataset.json",
+      "bytes": 5041382,
+      "sha256": "f2ae25517a52bab2a99a63546e04a9555e2ac383f2cb1de7713ffd073a63e01d"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/contexts.jsonl",
+      "bytes": 12366365,
+      "sha256": "b29e54e063c52968c7721886b18caecf33c81a3e208aed9d04e765294966fb5c"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/runtime_compressor.json",
+      "bytes": 7091,
+      "sha256": "b928e513bb802f030e4e2d7006d68fbeefe7c3087327f72b417bedda9de2f0ff"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/runtime_judge.json",
+      "bytes": 8792,
+      "sha256": "35009db108926333fac6e439fe8912d8c0ad566e5f278f665abca289f299e2da"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/analysis2/prepare_evidence_first.py",
+      "bytes": 6201,
+      "sha256": "84fa5b869cea1f7231081b75e17c881149d9695d072c30d66ea4b318ef6ef581"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/analysis2/prepare_evidence_union.py",
+      "bytes": 5373,
+      "sha256": "353319d3f22a91ae75d2defb4e97ba0e922a7e38fb25c4d20637965e36f96e4b"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/analysis2/run_evidence_position.py",
+      "bytes": 19507,
+      "sha256": "2f9e1f0182dfc9dc91b43515e7851ae579b0eebb1b36347521b93a0ec6df6f7d"
+    },
+    {
+      "zip_entry": "nlp-project-main/nlp-project-main/analysis2/run_evidence_union_q0_q8.py",
+      "bytes": 34890,
+      "sha256": "218a129edbd220fcf760048e0fe5b82d2a9936c0ebc6cf9d5a8446db35d8bd6d"
+    }
+  ],
+  "natural_inputs": [
+    {
+      "path": "results/dataset.json",
+      "sha256": "99782de5d0f7f50c7aa736ffa5e31db8de4c56978d6327c5ed3cf9625d8e05c3"
+    },
+    {
+      "path": "results/main/predictions.csv",
+      "sha256": "ed2ff6dc315ebdc0313f07e666e91238314102017d8a98bdbdef7f920da615f3"
+    },
+    {
+      "path": "results/questions8/paired_predictions.csv",
+      "sha256": "f6b99ac403adc16cbd0138fbaae927c3a621ccf89cae5b94db2032a0f8f3aa06"
+    },
+    {
+      "path": "results/questions8/assignment.json",
+      "sha256": "7dbd0f43b0ac30ce138b186cabde31920551863fe56340faf3bd36cf71511804"
+    }
+  ],
+  "scope": {
+    "test_documents": 119,
+    "hypotheses_per_document": 17,
+    "direct_evidence_items": 1157,
+    "direct_predictions": 2314,
+    "union_compressions": 952,
+    "union_predictions": 16184,
+    "union_questions_per_condition": 2023,
+    "direct_no_gold_evidence_items_omitted": 866
+  },
+  "intervention": {
+    "direct": "All Gold source units for the current hypothesis moved first, followed by all remaining units in source order.",
+    "union": "All Gold source units across the 17 hypotheses moved first once per document; the same input is used for Q0 and Q8.",
+    "prompt_gold_metadata": false,
+    "gold_used_for_order": true,
+    "q17_evaluated": false
+  },
+  "assignment_check": {
+    "documents": 119,
+    "different_assigned_subsets": 0,
+    "complete_assignment_objects_equal": true
+  },
+  "same_test_data_verified": true,
+  "all_119_source_unit_texts_and_rebased_ranges_verified": true,
+  "source_metrics_checked": {
+    "direct_conditions": 2,
+    "union_conditions": 8,
+    "accuracy_and_macro_f1_match_saved": true
+  },
+  "bootstrap": {
+    "unit": "document",
+    "paired": true,
+    "repetitions": 10000,
+    "seed": 42,
+    "interval": "percentile 95% with linear interpolation",
+    "draws_shared_across_comparisons": true,
+    "cross_run_hardware_effect_adjusted": false,
+    "source": "paired_document_counts.csv, resample 119 document IDs with replacement and keep all their items together"
+  },
+  "order_effects": [
+    {
+      "comparison": "direct",
+      "question_information": "none",
+      "compression_method": "original",
+      "questions": 1157,
+      "correct_natural": 587,
+      "correct_front": 656,
+      "accuracy_natural": 0.5073465859982714,
+      "accuracy_front": 0.5669835782195333,
+      "accuracy_change_pp": 5.963699222126189,
+      "accuracy_change_ci_low_pp": 3.7282132693861376,
+      "accuracy_change_ci_high_pp": 8.268766558728288,
+      "natural_gpu": "RTX 4070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q0__generative_general",
+      "question_information": "q0",
+      "compression_method": "generative_general",
+      "questions": 2023,
+      "correct_natural": 1235,
+      "correct_front": 1237,
+      "accuracy_natural": 0.6104794859120118,
+      "accuracy_front": 0.611468116658428,
+      "accuracy_change_pp": 0.09886307464162135,
+      "accuracy_change_ci_low_pp": -2.026693030153238,
+      "accuracy_change_ci_high_pp": 2.1749876421156698,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q0__generative_priority",
+      "question_information": "q0",
+      "compression_method": "generative_priority",
+      "questions": 2023,
+      "correct_natural": 1241,
+      "correct_front": 1241,
+      "accuracy_natural": 0.6134453781512605,
+      "accuracy_front": 0.6134453781512605,
+      "accuracy_change_pp": 0.0,
+      "accuracy_change_ci_low_pp": -1.7795353435491843,
+      "accuracy_change_ci_high_pp": 1.7301038062283738,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q0__extractive_general",
+      "question_information": "q0",
+      "compression_method": "extractive_general",
+      "questions": 2023,
+      "correct_natural": 1251,
+      "correct_front": 1345,
+      "accuracy_natural": 0.6183885318833415,
+      "accuracy_front": 0.6648541769649036,
+      "accuracy_change_pp": 4.646564508156204,
+      "accuracy_change_ci_low_pp": 2.2738507167572912,
+      "accuracy_change_ci_high_pp": 7.118141374196737,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q0__extractive_priority",
+      "question_information": "q0",
+      "compression_method": "extractive_priority",
+      "questions": 2023,
+      "correct_natural": 1257,
+      "correct_front": 1367,
+      "accuracy_natural": 0.6213544241225902,
+      "accuracy_front": 0.675729115175482,
+      "accuracy_change_pp": 5.437469105289175,
+      "accuracy_change_ci_low_pp": 3.3119130004943154,
+      "accuracy_change_ci_high_pp": 7.365299060800791,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q8__generative_general",
+      "question_information": "q8",
+      "compression_method": "generative_general",
+      "questions": 2023,
+      "correct_natural": 1256,
+      "correct_front": 1224,
+      "accuracy_natural": 0.6208601087493821,
+      "accuracy_front": 0.6050420168067226,
+      "accuracy_change_pp": -1.5818091942659416,
+      "accuracy_change_ci_low_pp": -3.65793376173999,
+      "accuracy_change_ci_high_pp": 0.49431537320810676,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q8__generative_priority",
+      "question_information": "q8",
+      "compression_method": "generative_priority",
+      "questions": 2023,
+      "correct_natural": 1236,
+      "correct_front": 1196,
+      "accuracy_natural": 0.6109738012852199,
+      "accuracy_front": 0.5912011863568957,
+      "accuracy_change_pp": -1.977261492832427,
+      "accuracy_change_ci_low_pp": -4.399406821552151,
+      "accuracy_change_ci_high_pp": 0.3460207612456747,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q8__extractive_general",
+      "question_information": "q8",
+      "compression_method": "extractive_general",
+      "questions": 2023,
+      "correct_natural": 1186,
+      "correct_front": 1343,
+      "accuracy_natural": 0.5862580326248147,
+      "accuracy_front": 0.6638655462184874,
+      "accuracy_change_pp": 7.760751359367276,
+      "accuracy_change_ci_low_pp": 5.585763717251607,
+      "accuracy_change_ci_high_pp": 9.985170538803757,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    },
+    {
+      "comparison": "q8__extractive_priority",
+      "question_information": "q8",
+      "compression_method": "extractive_priority",
+      "questions": 2023,
+      "correct_natural": 1204,
+      "correct_front": 1323,
+      "accuracy_natural": 0.5951557093425606,
+      "accuracy_front": 0.6539792387543253,
+      "accuracy_change_pp": 5.882352941176471,
+      "accuracy_change_ci_low_pp": 3.410776075135937,
+      "accuracy_change_ci_high_pp": 8.304498269896193,
+      "natural_gpu": "RTX 5070",
+      "front_gpu": "RTX 4070"
+    }
+  ],
+  "runtime": {
+    "direct_judge": {
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "python": "3.11.9 | packaged by Anaconda, Inc. | (main, Apr 19 2024, 16:40:41) [MSC v.1916 64 bit (AMD64)]",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "decoding_policy": "explicit_greedy_v1",
+      "generation_overrides": {
+        "use_model_defaults": false,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_cache": true
+      },
+      "quantization": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "attention_memory_policy": {
+        "id": "headwise_math_prefill_v1",
+        "policy_sha256": "6140d11cba2747bed5689cb116ccf216da693791c2236b93ce8df3c058c93630"
+      },
+      "packages": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "accelerate": "1.10.1",
+        "bitsandbytes": "0.48.1",
+        "huggingface-hub": "0.35.3",
+        "tokenizers": "0.22.1",
+        "safetensors": "0.6.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "union_compressor": {
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "python": "3.11.9 | packaged by Anaconda, Inc. | (main, Apr 19 2024, 16:40:41) [MSC v.1916 64 bit (AMD64)]",
+      "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "decoding_policy": "explicit_greedy_v1",
+      "generation_overrides": {
+        "use_model_defaults": false,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_cache": true
+      },
+      "quantization": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "attention_memory_policy": {
+        "id": "headwise_math_prefill_v1",
+        "policy_sha256": "6140d11cba2747bed5689cb116ccf216da693791c2236b93ce8df3c058c93630"
+      },
+      "packages": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "accelerate": "1.10.1",
+        "bitsandbytes": "0.48.1",
+        "huggingface-hub": "0.35.3",
+        "tokenizers": "0.22.1",
+        "safetensors": "0.6.2",
+        "numpy": "2.2.6"
+      }
+    },
+    "union_judge": {
+      "gpu": "NVIDIA GeForce RTX 4070",
+      "python": "3.11.9 | packaged by Anaconda, Inc. | (main, Apr 19 2024, 16:40:41) [MSC v.1916 64 bit (AMD64)]",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "decoding_policy": "explicit_greedy_v1",
+      "generation_overrides": {
+        "use_model_defaults": false,
+        "do_sample": false,
+        "num_beams": 1,
+        "use_cache": true
+      },
+      "quantization": {
+        "quant_method": "bitsandbytes",
+        "_load_in_8bit": false,
+        "_load_in_4bit": true,
+        "llm_int8_threshold": 6.0,
+        "llm_int8_skip_modules": null,
+        "llm_int8_enable_fp32_cpu_offload": false,
+        "llm_int8_has_fp16_weight": false,
+        "bnb_4bit_quant_type": "nf4",
+        "bnb_4bit_use_double_quant": true,
+        "bnb_4bit_compute_dtype": "bfloat16",
+        "bnb_4bit_quant_storage": "uint8",
+        "load_in_4bit": true,
+        "load_in_8bit": false
+      },
+      "attention_memory_policy": {
+        "id": "headwise_math_prefill_v1",
+        "policy_sha256": "6140d11cba2747bed5689cb116ccf216da693791c2236b93ce8df3c058c93630"
+      },
+      "packages": {
+        "torch": "2.8.0+cu128",
+        "transformers": "4.57.1",
+        "accelerate": "1.10.1",
+        "bitsandbytes": "0.48.1",
+        "huggingface-hub": "0.35.3",
+        "tokenizers": "0.22.1",
+        "safetensors": "0.6.2",
+        "numpy": "2.2.6"
+      }
+    }
+  },
+  "natural_gpu": "NVIDIA GeForce RTX 5070",
+  "main_original_vs_analysis2_original_different_predictions": [
+    {
+      "document": "test:157",
+      "hypothesis": "nda-5",
+      "gold": "Entailment",
+      "main_prediction": "NotMentioned",
+      "analysis2_prediction": "Entailment"
+    },
+    {
+      "document": "test:190",
+      "hypothesis": "nda-8",
+      "gold": "Entailment",
+      "main_prediction": "Entailment",
+      "analysis2_prediction": "NotMentioned"
+    },
+    {
+      "document": "test:23",
+      "hypothesis": "nda-5",
+      "gold": "Entailment",
+      "main_prediction": "Contradiction",
+      "analysis2_prediction": "NotMentioned"
+    },
+    {
+      "document": "test:497",
+      "hypothesis": "nda-20",
+      "gold": "Contradiction",
+      "main_prediction": "Contradiction",
+      "analysis2_prediction": "NotMentioned"
+    },
+    {
+      "document": "test:523",
+      "hypothesis": "nda-12",
+      "gold": "Entailment",
+      "main_prediction": "Entailment",
+      "analysis2_prediction": "NotMentioned"
+    },
+    {
+      "document": "test:565",
+      "hypothesis": "nda-7",
+      "gold": "Entailment",
+      "main_prediction": "NotMentioned",
+      "analysis2_prediction": "Entailment"
+    },
+    {
+      "document": "test:68",
+      "hypothesis": "nda-7",
+      "gold": "Contradiction",
+      "main_prediction": "NotMentioned",
+      "analysis2_prediction": "Contradiction"
+    },
+    {
+      "document": "test:80",
+      "hypothesis": "nda-20",
+      "gold": "Contradiction",
+      "main_prediction": "Contradiction",
+      "analysis2_prediction": "NotMentioned"
+    }
+  ],
+  "union_compression_failures": [
+    {
+      "document": "test:41",
+      "condition": "q0__extractive_priority",
+      "error": "invalid_unit_ids"
+    },
+    {
+      "document": "test:66",
+      "condition": "q8__extractive_priority",
+      "error": "invalid_unit_ids"
+    }
+  ],
+  "union_generation_caps": {
+    "q8__generative_general": 3,
+    "q8__generative_priority": 4,
+    "q0__generative_general": 1,
+    "q0__generative_priority": 2
+  },
+  "corrections": [
+    "The union Q8 condition judges all 17 hypotheses, after showing 8 to the compressor.",
+    "Natural Q8 assignment and paired predictions are published and exactly matched; paired order-effect CIs can be computed.",
+    "Use unrounded counts for all deltas: Q8 Naive -1.58 pp; Q0 extractive priority +5.44 pp.",
+    "Label natural-versus-front compression comparisons as cross-run observations on different GPUs."
+  ],
+  "interpretation": "Oracle front-order diagnosis. Original/front uses a shared environment; natural/front compression comparisons include changed output lengths, selected information and GPU environment. The results do not separately estimate front/middle/end position effects.",
+  "verification_scope": "Aggregation of completed predictions and inspection of stored code/runtime; publication-only CPU work."
+}
