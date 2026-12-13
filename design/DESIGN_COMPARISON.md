@@ -4,7 +4,7 @@
 >
 > 현재 내용은 [프로젝트 개요](../README.md), [현행 실험 설계](EXPERIMENT_DESIGN.md), [완료한 실험 결과](../docs/RESULTS.md), [공개 결과 파일](../results/README.md)에서 확인할 수 있습니다.
 
-아래 본문은 당시 팀 공유용 비교 내용을 보존합니다.
+아래 본문은 당시 팀 공유용 비교 내용을 보존합니다. **최종 분석 번호가 변경됐습니다.** 질문 0개·17개 비교는 Main, 질문 8개는 Analysis 1, 근거 앞배치는 Analysis 2, 근거 보존은 Analysis 3, 추출형의 토큰 예산 비교는 [Analysis 4](../results/analysis4/report.md)입니다.
 
 ## 3줄 요약
 

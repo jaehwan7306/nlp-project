@@ -1,0 +1,97 @@
+{
+  "accuracy_computed": false,
+  "compression_records": 476,
+  "failed": 1,
+  "failure_rate": 0.0021008403361344537,
+  "cap_reached": 0,
+  "empty_valid": 2,
+  "duplicates": 13,
+  "normalized_records": 0,
+  "over_budget": 0,
+  "thresholds": {
+    "budget_ratio": 0.3,
+    "length_tolerance": 0.05,
+    "budget_strategy": "paired_min",
+    "selection_order": "importance",
+    "output_order": "original",
+    "preserve_whole_units": true,
+    "normalize_unit_ids": true,
+    "allow_regeneration": false,
+    "seed": 42,
+    "max_failure_rate": 0.01,
+    "min_match_rate": 0.9
+  },
+  "conditions": {
+    "q0__extractive_general": {
+      "records": 119,
+      "failures": 1,
+      "failure_rate": 0.008403361344537815,
+      "ascending": 71,
+      "order_evaluable": 118,
+      "ascending_rate": 0.6016949152542372,
+      "mean_tokens": 258.364406779661,
+      "mean_retention": 0.14140885196900313,
+      "normalized_records": 0,
+      "empty": 0,
+      "no_unit_fits": 0
+    },
+    "q17__extractive_general": {
+      "records": 119,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "ascending": 48,
+      "order_evaluable": 118,
+      "ascending_rate": 0.4067796610169492,
+      "mean_tokens": 250.6386554621849,
+      "mean_retention": 0.135600378965082,
+      "normalized_records": 0,
+      "empty": 1,
+      "no_unit_fits": 0
+    },
+    "q0__extractive_priority": {
+      "records": 119,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "ascending": 72,
+      "order_evaluable": 119,
+      "ascending_rate": 0.6050420168067226,
+      "mean_tokens": 382.52941176470586,
+      "mean_retention": 0.18823926072060945,
+      "normalized_records": 0,
+      "empty": 0,
+      "no_unit_fits": 0
+    },
+    "q17__extractive_priority": {
+      "records": 119,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "ascending": 47,
+      "order_evaluable": 118,
+      "ascending_rate": 0.3983050847457627,
+      "mean_tokens": 379.890756302521,
+      "mean_retention": 0.18658890930300062,
+      "normalized_records": 0,
+      "empty": 1,
+      "no_unit_fits": 0
+    }
+  },
+  "methods": {
+    "extractive_general": {
+      "documents": 119,
+      "matched": 73,
+      "matched_rate": 0.6134453781512605,
+      "unavailable": 2,
+      "mean_absolute_gap_tokens": 13.711864406779661,
+      "meets_match_threshold": false
+    },
+    "extractive_priority": {
+      "documents": 119,
+      "matched": 94,
+      "matched_rate": 0.7899159663865546,
+      "unavailable": 1,
+      "mean_absolute_gap_tokens": 11.478991596638656,
+      "meets_match_threshold": false
+    }
+  },
+  "numeric_checks_passed": false
+}

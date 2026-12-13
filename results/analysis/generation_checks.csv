@@ -1,0 +1,7 @@
+﻿arm,condition,valid_documents,cap_reached,repeated_20_word_window
+q0,generative_general,119,4,12
+q0,generative_priority,119,0,4
+q8,generative_general,119,5,18
+q8,generative_priority,119,1,11
+q17,generative_general,119,3,9
+q17,generative_priority,119,3,13

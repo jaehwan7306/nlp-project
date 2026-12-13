@@ -1,0 +1,36 @@
+{
+  "identity": "913b99b3707dfba980a1c11d25d3fb040c78263f4493aa82cb3fb71f814fd686",
+  "bootstrap": {
+    "bootstrap_repetitions": 10000,
+    "bootstrap_seed": 42
+  },
+  "conditions": [
+    "original",
+    "q0__extractive_general",
+    "q17__extractive_general",
+    "q0__extractive_priority",
+    "q17__extractive_priority"
+  ],
+  "judgments": 10115,
+  "policy": {
+    "budget_ratio": 0.3,
+    "length_tolerance": 0.05,
+    "budget_strategy": "paired_min",
+    "selection_order": "importance",
+    "output_order": "original",
+    "preserve_whole_units": true,
+    "normalize_unit_ids": true,
+    "allow_regeneration": false,
+    "seed": 42,
+    "max_failure_rate": 0.01,
+    "min_match_rate": 0.9
+  },
+  "original_source": "fresh",
+  "documents": 119,
+  "cluster": "document",
+  "ci": "paired percentile 95%",
+  "units": "fractions, seconds, tokens",
+  "failed_predictions": "incorrect",
+  "invalid_lengths": "excluded",
+  "gepr": "complete source span containment, valid contexts with annotated evidence only"
+}

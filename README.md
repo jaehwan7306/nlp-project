@@ -1,64 +1,51 @@
 # 질문을 활용한 계약서 문맥 압축
 
-**계약서를 압축하기 전에 판단할 질문을 알려 주면, 판단에 필요한 정보를 더 잘 남길 수 있을까?** 메인 실험은 **질문 없이 압축한 Q0**와 **질문 17개를 모두 보여준 Q17**을 비교한다. Analysis 1은 **질문 8개를 보여준 Q8**의 결과를 두 조건과 비교한다. 모든 조건은 ContractNLI 계약서 119개의 같은 17개 가설을 평가했다.
+**계약서를 압축하기 전에 판단할 질문을 알려 주면 필요한 정보를 더 잘 남길 수 있을까?**  
+ContractNLI 계약서 119개에서 같은 17개 가설을 평가했다. 원문 정확도는 **63.72%**였다. 질문을 알려 줬을 때 일부 방법은 근거를 더 많이 남겼지만, 판단 정확도가 모든 조건에서 함께 오르지는 않았다.
 
-**[최종 종합 보고서 · 메인 실험 및 추가 분석 1·2·3](docs/RESEARCH_QUESTION_RESULTS.md)** · [최종 결론](docs/RESEARCH_QUESTION_RESULTS.md#conclusions) · [연구의 한계](docs/RESEARCH_QUESTION_RESULTS.md#limitations)
+**[최종 종합 보고서](docs/RESEARCH_QUESTION_RESULTS.md)** · [결론](docs/RESEARCH_QUESTION_RESULTS.md#conclusions) · [한계](docs/RESEARCH_QUESTION_RESULTS.md#limitations) · [전체 결과 파일](results/README.md) · [재현 명령](docs/REPRODUCIBILITY.md)
 
-[결과 파일과 그림](results/README.md) · [실험 설계](design/EXPERIMENT_DESIGN.md) · [재현 명령](docs/REPRODUCIBILITY.md) · [팀 분석에 필요한 파일](docs/REPRODUCIBILITY.md#team-data)
+## 핵심 결과
 
-## 주요 결과
-
-원문을 그대로 판단한 **Original의 정확도는 63.72%**였다. 아래는 같은 2,023문항을 압축 문맥으로 판단한 결과다.
-
-| 압축 방법 | Main · Q0 | Main · Q17 | Analysis 1 · Q8 |
-|---|---:|---:|---:|
-| Naive · 일반 생성형 | 61.05% | **63.67%** | 62.09% |
-| Contextualized · 보존 우선 생성형 | 61.34% | 60.80% | 61.10% |
-| 추출형·일반 | 61.84% | 60.41% | 58.63% |
-| 추출형·보존 우선 | 62.14% | 59.96% | 59.52% |
-
-- Naive는 가설 17개를 미리 봤을 때 질문 없는 조건보다 **2.62%p** 더 정확했다. Q8에서는 Q0 대비 미리 본 가설에서 32문항을 더 맞혔고, 빠진 가설에서는 11문항을 덜 맞혔다. [연구 질문별 해석](docs/RESEARCH_QUESTION_RESULTS.md)
-- 두 추출형은 질문을 제공할 때 남기는 토큰과 정확도가 함께 줄었다. 성능 차이는 각 압축 방법이 자연스럽게 만든 길이에서 관찰한 결과다. [보존율과 해석](docs/RESEARCH_QUESTION_RESULTS.md#압축-길이를-함께-봐야-하는-이유)
-- Gold 근거를 앞으로 옮긴 진단 실험에서 원문 판단 정확도는 **50.73% → 56.70%**로 높아졌다. 압축 후 비교에는 출력 길이와 실행 GPU 차이도 함께 기록했다. [Analysis 2 결과](results/position/report.md)
-- 근거 분석에서도 추출형의 Q17 평균 Gold Evidence 보존율이 Q0보다 낮았다. 근거가 덜 남은 문항에서 오답이 더 자주 관찰됐고, 근거가 남은 상태의 오판도 확인했다. [Analysis 3 결과](results/evidence/report.md)
-
-## 연구 진행 단계
-
-| 단계 | 연구 질문 | 상태와 자료 |
+| 단계 | 무엇을 비교했나 | 관찰한 결과 |
 |---|---|---|
-| Main · 질문 유무 | 압축기에 질문 17개를 모두 알려 주면, 질문 없이 압축할 때보다 판단이 정확해지는가? | 완료 · [Q0·Q17 비교](results/README.md#main) |
-| Analysis 1 · 가설 8개 제공 | 17개에서 8개로 줄이면 전체와 제공 여부별 정답률이 어떻게 달라지는가? | 완료 · [Q8 결과](results/questions8/report.md) |
-| Analysis 2 · 근거 앞배치 | 정답 근거를 앞으로 옮기면 원문 판단과 압축 후 판단이 달라지는가? | 완료 · [근거 앞배치 결과와 해석 범위](results/position/report.md) |
-| Analysis 3 · Gold Evidence | 원문에서 판단에 필요한 근거가 압축 뒤에도 남아 있는가? | 완료 · [근거 보존·오류 보고서와 노트북](results/evidence/report.md) |
+| [Main](docs/RESULTS.md) | 같은 압축 방식에서 질문 0개(Q0)와 17개(Q17) | 일반 생성형(Naive)은 61.05% → 63.67%였다. 두 추출형은 남긴 분량과 정확도가 함께 줄었다. |
+| [Analysis 1](results/questions8/report.md) | 한 압축문으로 미리 보여준 8개와 나머지 9개를 판단 | Naive의 Q0 대비 정확도 변화는 제공 문항 +3.36%p, 미제공 문항 −1.03%p였다. |
+| [Analysis 2](results/position/report.md) | 정답 근거를 앞에 배치 | 근거가 있는 1,157문항의 직접 판단은 50.73% → 56.70%였다. 정답 주석으로 순서를 정한 진단 실험이다. |
+| [Analysis 3](results/evidence/report.md) | 자연 길이 압축에서 근거 보존과 오판 | 두 추출형 모두 Q17에서 근거가 덜 남았다. 모든 근거가 남아도 틀린 사례가 있었다. |
+| **[Analysis 4](results/analysis4/report.md)** | **같은 문서·추출 방식에서 Q0와 Q17에 공통 토큰 예산 적용** | 길이 기준을 충족한 문서에서 근거 보존율은 일반 +6.37%p, 보존 우선 +1.74%p였다. 정확도 변화는 각각 +0.08%p, +1.56%p였다. |
 
-## 실험 파이프라인
+**길이를 어떻게 비교했나?** Main과 Analysis 1은 모델이 선택한 분량을 측정했다. Analysis 4에서는 원문 30%를 상한으로 두고 두 후보 중 짧은 분량까지 예산을 낮췄다. 문장·조항을 통째로 남겨 길이 허용 범위를 충족한 문서는 일반 73개, 보존 우선 94개였다. 전체와 부분집합 모두 정확도 차이의 95% 신뢰구간에 0이 포함됐다.
+
+[정확도·평균 토큰·시간·실패율](docs/RESEARCH_QUESTION_RESULTS.md#resources) · [Q8 배정과 문항 비교](results/questions8/report.md#exposure) · [Analysis 4 전체와 길이 매칭 비교](results/analysis4/report.md#effects) · [피드백 반영과 남은 과제](docs/RESEARCH_QUESTION_RESULTS.md#feedback)
+
+## 실험 흐름
 
 ```mermaid
 flowchart TD
-    A["ContractNLI 계약서"] --> B["중복 후보 탐색 및 사람 검토"]
-    B --> C["Dev 기술 점검과 설정 동결"]
-    C --> D["Original · 원문 그대로"]
-    C --> E["Main · Q0와 Q17 압축"]
-    C --> H["Analysis 1 · Q8 압축"]
-    D --> F["Qwen3-8B · 같은 가설 17개를 하나씩 판단"]
-    E --> F
-    H --> F
-    F --> G["정확도 · Macro-F1 · 토큰 보존율 비교"]
+    A["ContractNLI Test 123개"] --> B["중복·라벨 검토 후 119개"]
+    B --> C["원문 기준선 Original"]
+    B --> D["Main Q0·Q17 / Analysis 1 Q8"]
+    B --> E["Analysis 4 추출형 Q0·Q17"]
+    D --> F["생성형·추출형 × 일반·보존 우선"]
+    E --> G["후보 선택 → 공통 예산 적용 → 원문 순서 복원"]
+    C --> H["Qwen3-8B가 가설 17개를 하나씩 판단"]
+    F --> H
+    G --> H
+    H --> I["성능·길이·시간·실패 비교"]
+    F --> J["Analysis 3 근거 보존과 오류 대조"]
+    B --> K["Analysis 2 정답 근거 앞배치 진단"]
 ```
 
-압축 모델은 Qwen2.5-7B-Instruct다. 생성형은 요약문을 쓰고, 추출형은 원문 단위를 골라 원래 순서로 연결한다. 두 방식에서 각각 일반 지시와 보존 우선 지시를 비교한다. 모델은 4bit NF4·greedy로 실행하고 설정과 출력·실패를 기록한다. [공통 설정과 평가 기준](design/EXPERIMENT_DESIGN.md)
+Qwen2.5-7B-Instruct가 요약을 쓰거나 원문 조항을 선택한다. 질문 수는 **압축기가 미리 보는 가설 수**다. 판단에는 문서·조건별 문맥 하나를 공유한다. Analysis 2의 직접 판단은 가설별 근거를 앞으로 옮겨 따로 평가했다. [데이터와 실험 설계](design/EXPERIMENT_DESIGN.md)
 
-## 저장소 안내
+## 코드와 재현
 
-| 위치 | 확인할 내용 |
+| 목적 | 시작할 곳 |
 |---|---|
-| [docs/](docs/) | 최종 종합 보고서, 재현 절차, 구현 규칙, 의사결정 |
-| [design/](design/) | 메인 실험과 Analysis 1·2·3의 설계·분석 방법 |
-| [results/](results/) | Q0·Q17·Q8의 집계표·문항별 예측·압축문, 공통 Gold Evidence와 근거 분석 결과 |
-| [contract_experiment/](contract_experiment/) · [run_experiment.py](run_experiment.py) | 데이터 감사·전처리, Dev, 공통 프롬프트와 평가 |
-| [memory_support/](memory_support/) · [run_memory_safe.py](run_memory_safe.py) | 메인 실험의 Original·Q0 실행 |
-| [run_question_analysis.py](run_question_analysis.py) | 메인 실험의 Q17 실행 및 Q17−Q0 비교 |
-| [run_question_subset.py](run_question_subset.py) | Analysis 1의 Q8 실행 및 Q0·Q17과 비교 |
-| [tests/](tests/) | CPU와 합성 데이터로 확인하는 실행 규칙 |
+| GPU 없이 저장 결과 검증 | [검증 명령](docs/LOCAL_FOLLOWUP.md#verify) · [verify_results.py](verify_results.py) |
+| Main과 Q8 재현 | [Python 3.11 환경 및 PowerShell 명령](docs/REPRODUCIBILITY.md) · [메인 Q0](run_memory_safe.py) · [Q17](run_question_analysis.py) · [Q8](run_question_subset.py) |
+| Analysis 4 재현 | [실행 순서](docs/LOCAL_FOLLOWUP.md#start) · [실행기](run_followup.py) · [예산 설정](followup.toml) · [후보 선택과 길이 계산](followup/protocol.py) · [집계](followup/analysis.py) |
+| 문항별 결과 분석 | [공통 원문·Gold Evidence](results/dataset.json) · [문맥과 예측 연결 방법](docs/REPRODUCIBILITY.md#team-data) · [Analysis 4 결과](results/README.md#analysis-4) |
 
-Python 3.11과 Windows PowerShell 기준 명령은 [재현 가이드](docs/REPRODUCIBILITY.md)에 있다. [구현 명세](docs/IMPLEMENTATION.md) · [의사결정 기록](docs/DECISIONS.md) · [변경 이력](CHANGELOG.md)
+[구현 명세](docs/IMPLEMENTATION.md) · [테스트](tests/) · [의사결정](docs/DECISIONS.md) · [변경 이력](CHANGELOG.md)

@@ -9,17 +9,21 @@ README가 있는 **프로젝트 폴더를 IDE에서 열고 그 IDE의 터미널*
 | 처음부터 재현 | [A. 환경·전처리·Dev·Original·Q0](#from-scratch) |
 | Original·Q0 완료 후 메인 비교 실행 | [B. Main의 Q17](#questions17) |
 | Q0와 Q17을 완료하고 질문 8개를 실험 | [C. Analysis 1의 Q8](#questions8) |
+| Analysis 4만 재현 | [공통 예산 Dev·Test 실행](LOCAL_FOLLOWUP.md#start) |
+| 모델 없이 공개 결과 검증 | [CPU로 표와 문맥 해시 대조](LOCAL_FOLLOWUP.md#verify) |
 | 실행 도중 중단 | [D. 중단 후 재개](#resume) |
 | 저장된 결과를 확인 | [E. 결과와 재현 자료](#outputs) |
 | 팀원이 실제 압축문과 Gold Evidence를 사용 | [F. 팀 분석에 필요한 파일](#team-data) |
 
-이 가이드는 완료한 Main과 Analysis 1을 재현하는 절차다. [Analysis 2](../design/EXPERIMENT_DESIGN.md#analysis-2)와 [Analysis 3](../design/EXPERIMENT_DESIGN.md#analysis-3)의 예정 분석은 설계서에서 확인할 수 있다.
+Main과 Analysis 1의 실행은 아래 A~C에 있다. 완료한 [Analysis 2](../results/position/report.md)와 [Analysis 3](../results/evidence/report.md)의 자료는 F에서 확인한다. [Analysis 4](LOCAL_FOLLOWUP.md)는 아래 A의 1~3단계로 환경·입력·모델을 준비하면 과거 실험을 다시 실행하지 않고 시작할 수 있다.
 
 이미 완료한 현재 실험에 신규 초기화 명령을 반복할 필요는 없다. 코드를 업데이트할 때 `.venv`, 데이터·검수 자료·prepared·model_lock.json, 기존 run·protocol을 보존한다. 이전 오류 복구 절차는 [과거 실행 기록](archive/EXECUTION_HISTORY.md)에 분리했다.
 
 <a id="from-scratch"></a>
 
 ## A. 메인 실험의 Original·Q0
+
+<a id="environment"></a>
 
 ### 1. Python 3.11 환경과 고정 의존성
 
@@ -45,6 +49,8 @@ python -m pip freeze > environment-lock.txt
 python -m unittest discover -s tests -v
 python run_experiment.py --help
 ```
+
+<a id="prepare"></a>
 
 ### 2. 공식 데이터와 사람의 중복 검토
 
@@ -77,6 +83,8 @@ python run_experiment.py prepare --audit data_audit/audit.json --review data_aud
 ```
 
 `prepared/exclusions.csv`와 `prepared/manifest.json`을 확인한다. 현재 결과는 Dev 61·Test 119문서지만 코드는 이 수를 강제하지 않는다. 결정을 바꿔 다시 준비할 때는 새 `--out`을 사용하고 이후 `--prepared`도 그 경로로 맞춘다. Train은 감사에만 사용한다.
+
+<a id="models"></a>
 
 ### 3. 같은 모델 리비전 확보
 
@@ -273,11 +281,12 @@ python run_question_subset.py analyze --run runs/questions8
 | `runs/test_memory_safe/results/` | Main의 Original·Q0 결과 |
 | `runs/questions17/results/` | Main의 Q17 결과와 Q17−Q0 비교 |
 | `runs/questions8/results/` | Analysis 1의 [Q8 집계](../results/questions8/report.md)와 동일 문항 Q0·Q8·Q17 비교 |
+| `runs/paired_test_30pct_119docs_tol5/results/` | [Analysis 4](../results/analysis4/report.md)의 새 원문 기준선·Q0·Q17·길이 매칭·GEPR |
 | `metrics.csv` | 정확도·Macro-F1·클래스 Recall·정답 유지율·실패율·보존율 |
 | `comparisons.csv` | Original − 해당 압축 조건의 성능 차이·CI |
 | `question_effects.csv` | **Q17 − Q0** 질문 효과·CI·실제 길이·실패·정답 전환 |
 | `question_label_effects.csv`, `question_times.csv` | 라벨 변화·추가 실행 비용 |
-| `report.md`, `analysis.json`, `question_analysis.json` | 요약과 집계 정의. `question_*`는 Q17에만 생성 |
+| `report.md`, `analysis.json`, `question_analysis.json` | 요약과 집계 정의. Main과 Analysis 4의 질문 효과 파일은 실행별로 구분 |
 
 CSV 비율은 `0.30 = 30%`다. 파싱·압축 실패 문항을 성능 분모에 포함한다. 길이를 알 수 없는 압축 실패는 결측이며 `[]`는 정상 빈 선택이라 보존율 0으로 측정한다.
 
@@ -307,8 +316,9 @@ seed 42, 명시적 greedy, 패키지·리비전 고정은 재현을 돕지만 �
 | Analysis 1의 Q8 문맥 | [Q8 contexts.jsonl](../results/questions8/contexts.jsonl) | Q8 근거까지 비교할 때 사용하는 압축문 |
 | Main 문항별 정답·예측 | [Original·Q0 CSV](../results/main/predictions.csv) · [Q17 CSV](../results/questions17/predictions.csv) | 오답에서 정답으로 바뀐 문항과 반대 사례 확인 |
 | Analysis 1의 문항별 비교 | [paired_predictions.csv](../results/questions8/paired_predictions.csv) | Q8에 제공한 가설인지와 Q0·Q8·Q17 예측 확인 |
+| Analysis 4의 선택과 판단 | [후보 수와 길이](../results/analysis4/lengths.csv) · [문맥 색인](../results/analysis4/context_index.jsonl) · [문항별 CSV](../results/analysis4/predictions.csv) | 최종 선택 순위와 원문 위치, 길이 매칭과 GEPR 확인 |
 
-Q0와 Q17을 분석할 때는 공통 `dataset.json` 하나와 두 실행의 `contexts.jsonl`을 구분해 가져오면 된다. 세 실행의 데이터 스냅샷은 같은 119문서를 담고 있다. 가설별 근거 ID는 `annotations[가설 ID].spans`에서 읽고, 문서의 `spans` 목록에서 원문의 시작·끝 문자 위치를 찾는다. 문맥은 같은 실행 안에서 `document`와 `condition`으로, 판단 기록은 여기에 `hypothesis`까지 붙여 연결한다. 압축에 실패한 문맥은 `status`로 확인한다. 각 문맥·예측 파일의 로컬 출처와 해시는 [결과 manifest](../results/manifest.json)에 있다.
+Main의 Q0와 Q17을 분석할 때는 공통 `dataset.json` 하나와 두 실행의 `contexts.jsonl`을 구분해 가져오면 된다. 세 실행의 데이터 스냅샷은 같은 119문서를 담고 있다. 가설별 근거 ID는 `annotations[가설 ID].spans`에서 읽고, 문서의 `spans` 목록에서 원문의 시작·끝 문자 위치를 찾는다. 문맥은 같은 실행 안에서 `document`와 `condition`으로, 판단 기록은 여기에 `hypothesis`까지 붙여 연결한다. 압축에 실패한 문맥은 `status`로 확인한다. 각 문맥·예측 파일의 로컬 출처와 해시는 [결과 manifest](../results/manifest.json)에 있다.
 
 **Analysis 2의 완료 결과는** [근거 앞배치 보고서](../results/position/report.md)에 있다. 팀원이 제공한 ZIP의 기존 집계 5개 파일과, 저장된 예측에서 만든 자연 순서·앞배치의 짝비교 집계를 공개했다. `union_question_effects.csv`는 같은 앞배치에서 Q8−Q0, `order_effects.csv`는 앞배치−자연 순서다. Q8의 배정은 두 실행의 119문서 모두 일치했다.
 
@@ -317,3 +327,5 @@ Q0와 Q17을 분석할 때는 공통 `dataset.json` 하나와 두 실행의 `con
 **Analysis 3의 완료 결과는** [근거 보존·오류 보고서](../results/evidence/report.md)에 있다. [팀원 원본 노트북](../results/evidence/analysis3.ipynb)은 분석 코드와 저장된 출력·그림·사례를 포함한다. `preservation_errors.csv`는 근거 수준별 오답률, `original_correct_flips.csv`는 Original 정답의 오답 전환율, `paired_preservation.csv`는 같은 문항의 Q0·Q17 및 Q0·Q8 근거 보존 변화를 기록한다.
 
 노트북은 Python의 표준 라이브러리와 pandas·matplotlib로 완료한 결과를 읽는다. 실험 결과 URL은 커밋 `dc8840ba596c0aac72f1f8597c97009bb76ae64e`에 고정돼 있다. Gold 주석은 공식 ZIP URL에서 읽으므로 재실행 시 해당 119문서의 원문·문자 범위·정답을 공개 `dataset.json`과 대조한다. 공개 집계표는 검토에서 일치한 스냅샷으로 계산했다. 입력·노트북 SHA256, 분모와 실패 처리, 저장 출력 대조 내역은 [근거 분석 summary.json](../results/evidence/summary.json)에 있다.
+
+**Analysis 4의 완료 결과는** [공통 예산 보고서](../results/analysis4/report.md)에 있다. `condition`은 `original` 또는 `q0__extractive_general`처럼 질문 조건과 추출 방식을 함께 사용한다. `context_index.jsonl`은 최종 번호·원문 위치·문맥 해시를 제공한다. 공개 집계는 [검증 명령](LOCAL_FOLLOWUP.md#verify)으로 대조할 수 있다.

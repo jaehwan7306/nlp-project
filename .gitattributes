@@ -1,0 +1,7 @@
+# Preserve the byte-level SHA-256 records of the published runs on Windows.
+results/** -text
+*.py text eol=lf
+requirements.txt text eol=lf
+*.toml text eol=lf
+docs/model_revisions.json text eol=lf
+docs/RESEARCH_QUESTION_RESULTS.md text eol=lf

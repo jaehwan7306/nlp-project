@@ -2,7 +2,7 @@
 
 [프로젝트 개요](../README.md) · [실험 설계](../design/EXPERIMENT_DESIGN.md) · [재현 가이드](REPRODUCIBILITY.md)
 
-메인 실험의 Original·Q0·Q17과 Analysis 1의 Q8을 구현했다. 코드에서 Q17과 Q8의 `--main-run`이 가리키는 폴더는 Original과 Q0가 들어 있는 `runs/test_memory_safe`다. Q17은 그 실행의 데이터·설정과 Original을 검증해 재사용한다. Q8은 Q0와 Q17 두 실행의 기록을 참조한다. [실행 순서와 팀 분석 파일](REPRODUCIBILITY.md#team-data)
+Main의 Original·Q0·Q17, Analysis 1의 Q8, [Analysis 4의 짝별 예산 비교](#analysis-4)를 구현했다. 코드에서 Q17과 Q8의 `--main-run`이 가리키는 폴더는 Original과 Q0가 들어 있는 `runs/test_memory_safe`다. Q17은 그 실행의 데이터·설정과 Original을 검증해 재사용한다. Q8은 Q0와 Q17 두 실행의 기록을 참조한다. [실행 순서와 팀 분석 파일](REPRODUCIBILITY.md#team-data)
 
 ## 데이터 경계
 
@@ -105,3 +105,14 @@ Dev 출력 검사는 longest Original 문서 1개에서 판단 5개와 압축 4�
 [Q8 실행 파일](../run_question_subset.py)이 완료한 Q0와 Q17의 동일 문서·가설·정답, 동결 설정, 실행 기록 해시를 확인한다. [배정 코드](../question_subset/assignment.py)는 seed 42로 문서마다 가설 8개를 뽑고 결과를 `assignment.json`에 동결한다. 압축 프롬프트는 Q17에서 미제공 가설 줄을 뺀 형태다.
 
 압축과 판단은 Main의 공통 단계를 사용한다. 비교에서는 같은 문서·방법·가설의 세 예측을 연결하고 Q8의 제공 여부를 세 조건 모두에 적용한다. Python 3.11에서 CPU 테스트 28개와 합성 모델의 중단·재개를 검증했다. [Q8 구현](../question_subset/) · [Q8 공개 집계](../results/questions8/report.md)
+
+<a id="analysis-4"></a>
+
+## Analysis 4 · 별도 실행과 공개 결과 재검증
+
+- [실행기](../run_followup.py)와 [단계별 처리](../followup/runner.py)는 새 Original, 후보 선택·조합, 압축 문맥 판단, 집계를 각각 분리한다. [상태 관리](../followup/state.py)는 계약서·프롬프트·모델·환경·코드 해시를 고정한다. 이미 완료한 단계는 새 실행의 기록 안에서 재개한다.
+- [선택과 예산](../followup/protocol.py)은 유효한 ID만 수용한다. 중복은 첫 등장만 남기고 선택 순서는 보존한다. 원문 단위를 추가할 때마다 원문 순서로 연결해 다시 토큰화한다. 공통 목표가 없는 경우와 빈 문맥의 처리도 기록한다.
+- [성능과 GEPR](../followup/analysis.py)은 동일 문서·가설을 연결한다. [원래 실행의 집계](../followup/existing.py)는 Q8 제공·미제공 변화량의 차이와 자연 길이·앞배치 자원 표를 만든다.
+- [합성 테스트](../tests/test_followup.py)로 잘못된 ID, 상한 이탈 방지, 빈 선택, 재개, 판단 분모를 검사한다. [공개 결과 검증](../verify_results.py)은 문맥 해시와 저장된 예측을 이용해 집계표를 임시 폴더에 다시 만든다. 실행 기록의 해시 일치와 모델을 새로 실행했을 때의 예측 일치는 별개의 문제다.
+
+[실행·검증 명령](LOCAL_FOLLOWUP.md) · [실제 Test 설정](../results/analysis4/manifest.json)

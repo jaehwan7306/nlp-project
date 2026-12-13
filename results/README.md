@@ -2,9 +2,11 @@
 
 [프로젝트 개요](../README.md) · [최종 종합 보고서](../docs/RESEARCH_QUESTION_RESULTS.md) · [최종 결론](../docs/RESEARCH_QUESTION_RESULTS.md#conclusions) · [연구의 한계](../docs/RESEARCH_QUESTION_RESULTS.md#limitations) · [재현 명령](../docs/REPRODUCIBILITY.md)
 
-메인 실험 **Q0 대 Q17**, **Analysis 1의 Q8**, **Analysis 2의 근거 앞배치**, **Analysis 3의 근거 보존·오류 분석** 결과다. 압축 조건은 ContractNLI Test **119문서·2,023문항**을 공유한다. Analysis 2의 압축 없는 직접 판단은 근거 주석이 있는 1,157문항을 비교한다. Q0, Q17, Q8은 압축기에 미리 보여준 가설 수를 뜻한다.
+메인 실험 **Q0 대 Q17**, **Analysis 1의 Q8**, **Analysis 2의 근거 앞배치**, **Analysis 3의 근거 보존·오류 분석**, **Analysis 4의 추출형 공통 예산 비교** 결과다. 압축 조건은 ContractNLI Test **119문서·2,023문항**을 공유한다. Analysis 2의 압축 없는 직접 판단은 근거 주석이 있는 1,157문항을 비교한다. Q0, Q17, Q8은 압축기에 미리 보여준 가설 수를 뜻한다.
 
-세 실행에 공통으로 사용한 원문과 Gold Evidence는 [공통 `dataset.json`](dataset.json)에 있다. 실제 압축문은 아래 실행별 `contexts.jsonl`의 `text`에 있다. [팀 분석에서 파일을 연결하는 방법](../docs/REPRODUCIBILITY.md#team-data)
+[Main](#main) · [Analysis 1](#analysis-1) · [Analysis 2](#analysis-2) · [Analysis 3](#analysis-3) · **[Analysis 4](#analysis-4)** · [모델 없이 표 검증](../docs/LOCAL_FOLLOWUP.md#verify)
+
+원문과 Gold Evidence는 [공통 `dataset.json`](dataset.json)에 있다. 자연 길이의 압축문은 실행별 `contexts.jsonl`의 `text`에 있다. Analysis 4에는 원문 단위 번호·위치와 문맥 해시를 제공한다. [팀 분석에서 파일을 연결하는 방법](../docs/REPRODUCIBILITY.md#team-data)
 
 <a id="main"></a>
 
@@ -18,6 +20,8 @@
 | Q17 | [Q17 결과](questions17/report.md) · [메인 비교 Q17−Q0](questions17/question_effects.csv) · [성능](questions17/metrics.csv) | [문맥 JSONL](questions17/contexts.jsonl) · [판단 JSONL](questions17/predictions.jsonl) · [예측 CSV](questions17/predictions.csv) · [기술 진단](questions17/diagnostics/technical_summary.json) |
 
 `question_effects.csv`는 **Q17−Q0**, `comparisons.csv`는 **Original−압축 조건**을 보고한다. CSV의 0.30은 30%를 뜻한다. 실패 문항은 정확도와 Macro-F1의 분모에 포함한다.
+
+[Main·Q8 성능, 평균 길이, 시간과 실패율](analysis/natural_metrics.csv) · [생성형 자동 점검](analysis/generation_checks.csv) · [점검 기준](../docs/RESULTS.md#quality)
 
 ### Q0과 Q17 비교 그림
 
@@ -50,6 +54,7 @@ Q8을 메인 실험의 Q0·Q17과 같은 문항에서 비교한다. 새 판단 �
 
 - [실제 압축문](questions8/contexts.jsonl) · [판단 JSONL](questions8/predictions.jsonl) · [세 조건의 문항별 비교 CSV](questions8/paired_predictions.csv)
 - [방법별 성능·신뢰구간](questions8/subset_effects.csv) · [가설별 변화](questions8/subset_hypothesis_effects.csv) · [보존율·시간·실패](questions8/subset_resources.csv)
+- [제공·미제공 문항의 변화량 차이](questions8/difference_of_changes.csv) · [시드와 해석](questions8/report.md#exposure)
 - [문서별 가설 배정](questions8/assignment.json) · [집계 설정](questions8/subset_analysis.json) · [기술 진단](questions8/diagnostics/technical_summary.json)
 
 <a id="analysis-2"></a>
@@ -60,6 +65,7 @@ Q8을 메인 실험의 Q0·Q17과 같은 문항에서 비교한다. 새 판단 �
 
 | 파일 | 내용 |
 |---|---|
+| [가설별 직접 판단 길이·시간](position/direct_resources.csv) · [앞배치 압축 통합 지표](position/front_metrics.csv) | 평균 문맥 토큰·처리 시간·실패와 정확도 |
 | [직접 판단 성능](position/direct_metrics.csv) · [원본 집계](position/direct_report.json) | 동일 1,157문항의 원문·가설별 근거 앞배치 |
 | [앞배치 압축 성능](position/union_metrics.csv) · [앞배치 Q8−Q0](position/union_question_effects.csv) | 근거 합집합 앞배치에서 네 방법·Q0/Q8의 성능과 질문 효과 |
 | [앞배치−자연 순서](position/order_effects.csv) | 같은 문항의 정확도 변화·문서 단위 CI·GPU |
@@ -84,10 +90,30 @@ Q8은 압축기에 8개를 제공하고 판단에서는 17개 모두를 평가�
 
 CSV의 비율 열은 `0.30 = 30%`, `_pp` 열은 퍼센트포인트다. 근거 통계는 Gold 구절이 있고 상태가 정상인 문항을 사용해 전체 정확도와 분모가 다르다. Q0·Q17의 평균 GEPR은 추출형·일반 **87.64% → 64.57%**, 보존 우선 **88.48% → 64.80%**였다. 출력 분량도 함께 줄었다. [측정 방법과 해석 범위](evidence/report.md#scope)
 
+<a id="analysis-4"></a>
+
+## Analysis 4 · 추출형 공통 토큰 예산
+
+**[결과 보고서](analysis4/report.md)** · [실행 명령](../docs/LOCAL_FOLLOWUP.md) · [실험 코드](../followup/) · [예산 설정](../followup.toml)
+
+같은 문서·추출 방식에서 Q0와 Q17의 짧은 후보 길이와 원문 30% 상한 중 최솟값을 예산으로 쓴다. 전체 119문서의 정확도 차이는 일반 +1.09%p, 보존 우선 +1.58%p였다. 길이 기준을 통과한 73개와 94개 문서에서는 +0.08%p, +1.56%p였다.
+
+| 파일 | 담긴 정보 |
+|---|---|
+| [성능과 비용](analysis4/metrics.csv) · [Q17−Q0](analysis4/question_effects.csv) | 새 Original과 4조건, 전체·매칭 비교, 95% CI, 동일 문항 GEPR |
+| [문서별 길이](analysis4/lengths.csv) · [예산·매칭 여부](analysis4/length_pairs.csv) | 압축 476건과 문서·방법별 238쌍 |
+| [근거 수준별 오답](analysis4/evidence_errors.csv) · [문항별 결과](analysis4/predictions.csv) | Gold·예측·오류·GEPR과 매칭, 전체 10,115행 |
+| [문맥 색인](analysis4/context_index.jsonl) | 압축 결과 476건, 원문 포함 595개 문맥의 단위 번호·범위·SHA-256 |
+| [판단 로그](analysis4/predictions.jsonl) · [Test 설정](analysis4/manifest.json) | 판단 원시 출력·실패, 모델 리비전·프롬프트·소스 해시 |
+| [Dev 진단](analysis4/dev/diagnostics.json) · [Dev 길이](analysis4/dev/lengths.csv) · [Dev 매칭](analysis4/dev/length_pairs.csv) | 전체 61문서의 기술 점검. 정확도는 계산하지 않았다. |
+| [Test 진단](analysis4/diagnostics.json) · [분석 설정](analysis4/analysis.json) | 실패율·길이 기준과 실제 달성률, 신뢰구간 설정 |
+
+`diagnostics.json`의 `accuracy_computed: false`는 기술 진단의 계산 범위를 표시한다. `numeric_checks_passed: false`는 방법별 90% 매칭 목표 미달을 뜻한다. 성능 분석 결과는 `metrics.csv`와 `question_effects.csv`에 있다.
+
 ## 출처와 후속 분석
 
 각 파일의 로컬 실행 경로, 원본과 공개본의 SHA256, 공개용 편집 내역은 manifest에 기록했다. JSONL은 저장소 전체를 내려받아 실행 폴더별로 읽을 수 있다. [결과 manifest](manifest.json) · [팀 분석에 필요한 파일](../docs/REPRODUCIBILITY.md#team-data)
 
 계약서 원문과 근거 주석의 출처는 Hitachi America, Ltd.의 **ContractNLI**다. 공개 스냅샷은 Koreeda와 Manning의 공식 Test에서 중복·라벨 불일치 문서 네 개를 제외하고 실험용 원문 단위를 추가한 버전이다. 원문과 근거의 문자 위치를 유지했다. 문맥 파일에는 이 원문과 실험 모델이 생성하거나 선택한 압축문이 들어 있다. [ContractNLI 논문](https://aclanthology.org/2021.findings-emnlp.164/) · [공식 데이터 출처](https://stanfordnlp.github.io/contract-nli/) · [데이터 라이선스 CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-완료한 [Analysis 2](position/report.md)는 Gold 근거 앞배치에 따른 판단 변화를, [Analysis 3](evidence/report.md)은 압축문에서의 근거 보존과 의미 변경을 살핀다. 두 분석 모두 완료한 실험의 저장 결과를 사용했다.
+[Analysis 4](analysis4/report.md)는 원문 판단을 포함해 독립 실행했다. 이전 실험과 Test 입력은 같으며, Analysis 4에는 계약서·압축문 본문이나 원시 후보 응답을 싣지 않았다. [공개 자료의 검증 범위](../docs/LOCAL_FOLLOWUP.md#verify)

@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-11-16",
-  "documentation_updated_date": "2026-12-05",
+  "documentation_updated_date": "2026-12-13",
   "dataset": "ContractNLI",
   "documents": 119,
   "hypotheses_per_document": 17,
@@ -19,24 +19,27 @@
     "runs/questions17/dataset.json": "99782de5d0f7f50c7aa736ffa5e31db8de4c56978d6327c5ed3cf9625d8e05c3",
     "runs/questions8/dataset.json": "99782de5d0f7f50c7aa736ffa5e31db8de4c56978d6327c5ed3cf9625d8e05c3",
     "runs/questions8/contexts.jsonl": "f2015f13b88fc3c6b8e31dba13c0323108cdf5fcd1b6e8f95aa639050298f33c",
-    "runs/questions8/predictions.jsonl": "6dee91d2799bfa2f0f138145ed5bf55bf5dbf12151719b80492f9f49f699cf49"
+    "runs/questions8/predictions.jsonl": "6dee91d2799bfa2f0f138145ed5bf55bf5dbf12151719b80492f9f49f699cf49",
+    "runs/paired_test_30pct_119docs_tol5/contexts.jsonl": "c97f0676ebe9deda67b8f2a05a9af7edfdd37989db2e70b3ecd542a8f0308fb0",
+    "runs/paired_test_30pct_119docs_tol5/selections.jsonl": "4ac899a3f98ccf4fef487f692f420c93433eb175812077251a2665a9b9e3a6e9",
+    "runs/paired_test_30pct_119docs_tol5/predictions.jsonl": "1baf776a8b8f83a734c391e40adeef5037bf00a8a7f92dc3922216f3537dbade"
   },
   "files": [
     {
       "path": "results/README.md",
-      "bytes": 8591,
-      "sha256": "cf5540f39b387c68712f08c939ad76e61e15d77e8ca810a5ece0b6f5823a1817",
+      "bytes": 11427,
+      "sha256": "abdc5d876d484189d5332f9e86284d561a3982b8a986e016710b7551eb2aeec9",
       "source": null,
       "source_sha256": null,
-      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables. Added completed Analysis 2 evidence-front report and checked aggregate tables. Linked the final synthesis report, conclusions and limitations."
+      "transformation": "Public results index updated with the Q8 aggregate report and analysis roadmap. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added completed Analysis 3 report, source notebook and evidence tables. Added completed Analysis 2 evidence-front report and checked aggregate tables. Linked the final synthesis report, conclusions and limitations. Added Analysis 4 results, reproducible checks and links to the resource tables."
     },
     {
       "path": "results/analysis/QUESTION_EFFECTS.md",
-      "bytes": 14680,
-      "sha256": "70853eb27b6bdb2769f477cee39a8d7542cd3f5fa07df02510f30845ec5aa865",
+      "bytes": 14608,
+      "sha256": "eab9d725f5d198f06590b9ab7850a94ba10a5459d98df9c86edbecbc602f67ca",
       "source": "analysis/questions17_2026-11-16/REPORT.md",
       "source_sha256": "95802f77d121fa3b21766b30c8368fba0b84bf84f15718c896c1318e293e9248",
-      "transformation": "preserve findings; replace local-only source appendix with links to published artifacts. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8."
+      "transformation": "preserve findings; replace local-only source appendix with links to published artifacts. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Updated study numbering and references to completed follow-up analyses."
     },
     {
       "path": "results/analysis/comparison.pdf",
@@ -432,11 +435,11 @@
     },
     {
       "path": "results/questions8/report.md",
-      "bytes": 3510,
-      "sha256": "8fd5e7ef9a2d100d46066c53bcb581e6be36b6df404ac06e8ac51a29695c76b6",
+      "bytes": 5556,
+      "sha256": "ec1189eaca759a2d7d171e99cfcfc9bd20b7fd10aaacad9be338c55646df0fcf",
       "source": "runs/questions8/results/subset_report.md",
       "source_sha256": "fc52a5f8a5f3589988557e94c448dd0d8deb10e689e8269f32c3a1f59581b0d5",
-      "transformation": "Portfolio Markdown formatting, aggregate execution counts, and navigation links. All accuracy and interval values preserved. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records."
+      "transformation": "Portfolio Markdown formatting, aggregate execution counts, and navigation links. All accuracy and interval values preserved. Updated the study phase names and navigation for Main Q0 versus Q17 and Analysis 1 Q8. Added links to full experiment records. Added assignment details and the paired difference between the two Q8-minus-Q0 accuracy changes."
     },
     {
       "path": "results/questions8/subset_analysis.json",
@@ -512,11 +515,11 @@
     },
     {
       "path": "results/evidence/report.md",
-      "bytes": 15659,
-      "sha256": "70f10c14f62cdc8b589d7943ea2e69074535c72deb9dceafd13f871ea7c270d6",
+      "bytes": 17044,
+      "sha256": "c347412abd3bcaf1cdb158c12012f5aa4febfcd55f29b8bf18fddcf92045a30d",
       "source": null,
       "source_sha256": null,
-      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json."
+      "transformation": "Documentation or aggregation from completed Q0/Q8/Q17 artifacts; input hashes, definitions and exclusions are in results/evidence/summary.json. Added length context, distinct error groups and a link to budgeted extraction."
     },
     {
       "path": "results/evidence/summary.json",
@@ -560,11 +563,11 @@
     },
     {
       "path": "results/position/report.md",
-      "bytes": 15238,
-      "sha256": "73e8f06e44be12b4a6fd13047614d891906a982afbed0e6f03c1530a627eb8d1",
+      "bytes": 16742,
+      "sha256": "0b40a5acd8606fd1d0b98c2d88deb17ab8ad3ab29b46dc2e1043fc0935575ee5",
       "source": null,
       "source_sha256": null,
-      "transformation": "Report or CPU aggregation of completed Analysis 2 predictions and published natural-order results; provenance and definitions are in results/position/summary.json."
+      "transformation": "Report or CPU aggregation of completed Analysis 2 predictions and published natural-order results; provenance and definitions are in results/position/summary.json. Added average lengths, timing and invalid rates to direct and compressed front-order results."
     },
     {
       "path": "results/position/summary.json",
@@ -597,9 +600,169 @@
       "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/evidence_union_q0_q8/test/results/resources.csv",
       "source_sha256": "00f4b8a153949a247ac4816059564c6cfabdae8abedf46ac8749f379048e622f",
       "transformation": "Byte-for-byte copy of a completed teammate aggregate."
+    },
+    {
+      "path": "results/analysis/generation_checks.csv",
+      "bytes": 265,
+      "sha256": "ab0e9545be0a3efe8522ff3e788294035972cb3732de05e78343b21ee474afa4",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Post-hoc count of maximum generation length flags and repeated non-overlapping 20-word sequences in Main and Q8. See verify_results.py."
+    },
+    {
+      "path": "results/analysis/natural_metrics.csv",
+      "bytes": 2781,
+      "sha256": "fc3f306be644218e0c1b197d4f993c48b3f879c84c522ea0ff18975850186be7",
+      "source": "runs/followup_existing/natural_metrics.csv",
+      "source_sha256": "fc3f306be644218e0c1b197d4f993c48b3f879c84c522ea0ff18975850186be7",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/analysis.json",
+      "bytes": 1013,
+      "sha256": "e95b514fe05c1c1856fb958516258974e1df7e6ab85a571a25c7a0ea676ff284",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/analysis.json",
+      "source_sha256": "e95b514fe05c1c1856fb958516258974e1df7e6ab85a571a25c7a0ea676ff284",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/context_index.jsonl",
+      "bytes": 362955,
+      "sha256": "c96f3ddc71cf76adf5e10c7af807e5181d805e0f96d80345d3d0686497a5c66a",
+      "source": "runs/paired_test_30pct_119docs_tol5/contexts.jsonl",
+      "source_sha256": "c97f0676ebe9deda67b8f2a05a9af7edfdd37989db2e70b3ecd542a8f0308fb0",
+      "transformation": "Retain unit IDs, offsets, counts, status and timing with SHA-256 of the UTF-8 context. Omit text and duplicate model responses."
+    },
+    {
+      "path": "results/analysis4/dev/diagnostics.json",
+      "bytes": 2555,
+      "sha256": "45a86b9598352ec330d1f10afbc2df52f39a7ffffb03be1ac51eade5526b8115",
+      "source": "runs/paired_dev_30pct_61docs_tol5/results/diagnostics.json",
+      "source_sha256": "45a86b9598352ec330d1f10afbc2df52f39a7ffffb03be1ac51eade5526b8115",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/dev/length_pairs.csv",
+      "bytes": 11027,
+      "sha256": "600d74200004273009f231a8eec7e8bef7a1abf1c80f3ff1aaac219f3d363c77",
+      "source": "runs/paired_dev_30pct_61docs_tol5/results/length_pairs.csv",
+      "source_sha256": "600d74200004273009f231a8eec7e8bef7a1abf1c80f3ff1aaac219f3d363c77",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/dev/lengths.csv",
+      "bytes": 32886,
+      "sha256": "e961dd1fa0df1154209f4ddad4baca2865d13908ee438658bab73bdda79d9a0f",
+      "source": "runs/paired_dev_30pct_61docs_tol5/results/lengths.csv",
+      "source_sha256": "e961dd1fa0df1154209f4ddad4baca2865d13908ee438658bab73bdda79d9a0f",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/diagnostics.json",
+      "bytes": 2605,
+      "sha256": "72c34d93596c51da85d20256d13691fbf2ec4982b05776e5bf431771f684a034",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/diagnostics.json",
+      "source_sha256": "72c34d93596c51da85d20256d13691fbf2ec4982b05776e5bf431771f684a034",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/evidence_errors.csv",
+      "bytes": 1087,
+      "sha256": "2fc31191fcddb18265916a9fd53df2736f04327cc66462de277ee806373ddee8",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/evidence_errors.csv",
+      "source_sha256": "2fc31191fcddb18265916a9fd53df2736f04327cc66462de277ee806373ddee8",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/length_pairs.csv",
+      "bytes": 21193,
+      "sha256": "c88f33196dbda4eee47ce9014df18d61e1b7cf0f4740495e22fe39832c8acb2a",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/length_pairs.csv",
+      "source_sha256": "c88f33196dbda4eee47ce9014df18d61e1b7cf0f4740495e22fe39832c8acb2a",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/lengths.csv",
+      "bytes": 63960,
+      "sha256": "0993c6765858621e1c37cfabe1070e68b90e16d2faaf4a34e8292edd5891576f",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/lengths.csv",
+      "source_sha256": "0993c6765858621e1c37cfabe1070e68b90e16d2faaf4a34e8292edd5891576f",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/manifest.json",
+      "bytes": 17193,
+      "sha256": "4521dad11d473a56029d5aae85b53482df3f532dfecf5353e075b7964a1f9be0",
+      "source": "runs/paired_test_30pct_119docs_tol5/manifest.json",
+      "source_sha256": "4521dad11d473a56029d5aae85b53482df3f532dfecf5353e075b7964a1f9be0",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/metrics.csv",
+      "bytes": 1804,
+      "sha256": "7b3ed7235b1174832ec724e1a6f27bf9e9488454b56c8f7656978704d1985b20",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/metrics.csv",
+      "source_sha256": "7b3ed7235b1174832ec724e1a6f27bf9e9488454b56c8f7656978704d1985b20",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/predictions.csv",
+      "bytes": 1229103,
+      "sha256": "c13655d2a82c88da98ac51c354d7931a603bc8a05a3519f006289910b4793500",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/predictions.csv",
+      "source_sha256": "c13655d2a82c88da98ac51c354d7931a603bc8a05a3519f006289910b4793500",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/predictions.jsonl",
+      "bytes": 8252787,
+      "sha256": "1baf776a8b8f83a734c391e40adeef5037bf00a8a7f92dc3922216f3537dbade",
+      "source": "runs/paired_test_30pct_119docs_tol5/predictions.jsonl",
+      "source_sha256": "1baf776a8b8f83a734c391e40adeef5037bf00a8a7f92dc3922216f3537dbade",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/question_effects.csv",
+      "bytes": 1647,
+      "sha256": "75e8f6520cadf4354484268906432c11ce5a7f9ddcc8f99365ef3bd7971961fc",
+      "source": "runs/paired_test_30pct_119docs_tol5/results/question_effects.csv",
+      "source_sha256": "75e8f6520cadf4354484268906432c11ce5a7f9ddcc8f99365ef3bd7971961fc",
+      "transformation": "none"
+    },
+    {
+      "path": "results/analysis4/report.md",
+      "bytes": 11101,
+      "sha256": "32a699a71aa9ac7e6e60712b5bddc3a9e06e0d24a99f83d8767e5242ed1fea20",
+      "source": null,
+      "source_sha256": null,
+      "transformation": "Analysis 4 report based on the final paired run."
+    },
+    {
+      "path": "results/position/direct_resources.csv",
+      "bytes": 620,
+      "sha256": "c11dda28b82e1141563e4a15fb05abc679c881eab13080d8e13c735102bbeef5",
+      "source": "nlp-project-main.zip::nlp-project-main/nlp-project-main/runs/lost_in_middle/test/predictions.jsonl",
+      "source_sha256": "d424ba72df0a31e013408104198b4d17e54b3bff930d3c62dd71d0ed00ab8856",
+      "transformation": "Aggregate 1,157 items per condition. Recount Qwen3 context tokens without special tokens after checking all 2,314 context hashes against the shared Test snapshot and archived evidence_first/contexts.jsonl. Sum judgment_seconds."
+    },
+    {
+      "path": "results/position/front_metrics.csv",
+      "bytes": 2018,
+      "sha256": "9edccc3d72adc88b21ff1de87b95ce65efe36ee1fc3f7466d599a917a96ae751",
+      "source": "runs/followup_existing/front_metrics.csv",
+      "source_sha256": "9edccc3d72adc88b21ff1de87b95ce65efe36ee1fc3f7466d599a917a96ae751",
+      "transformation": "none"
+    },
+    {
+      "path": "results/questions8/difference_of_changes.csv",
+      "bytes": 585,
+      "sha256": "8b3163effe52e8f2324320c0699518b586d5ebbc641120e413cc403afe93cac0",
+      "source": "runs/followup_existing/difference_of_changes.csv",
+      "source_sha256": "8b3163effe52e8f2324320c0699518b586d5ebbc641120e413cc403afe93cac0",
+      "transformation": "none"
     }
   ],
-  "note": "Completed Test outputs from Q0, Q17 and Q8, the Q8 assignment, and one shared ContractNLI Test snapshot. Source and public hashes are recorded for all exported files.",
+  "note": "Main and Analysis 1-4. The final paired-budget run uses the same reviewed Test snapshot and freshly computed Original predictions. Source journal hashes refer to the local files, including unpublished candidate responses and the text-bearing contexts file represented publicly by a text-free index.",
   "complete_test_results_published_date": "2026-11-22",
   "q8_prediction_records": 10115,
   "q8_paired_prediction_records": 8092,
@@ -629,16 +792,44 @@
   },
   "final_report": {
     "path": "docs/RESEARCH_QUESTION_RESULTS.md",
-    "sha256": "108d7a6184e0bf2997bb9f4276abc2a26340347284a762c8a07ffe48666affeb",
-    "updated_date": "2026-12-05",
-    "source_results_commit": "f143b1771ae21184886aa4561795c0a68009b592",
+    "sha256": "5b656e35c94b3a98c6c776120b44abc4cad4a428b3c0ed01c08639045ccdcc9f",
+    "updated_date": "2026-12-13",
     "included_stages": [
       "Main",
       "Analysis 1",
       "Analysis 2",
-      "Analysis 3"
+      "Analysis 3",
+      "Analysis 4"
     ],
     "conclusions_anchor": "conclusions",
-    "limitations_anchor": "limitations"
+    "limitations_anchor": "limitations",
+    "prior_results_commit": "3bcf12ac73848a1a711090012ed836cbd298a84b",
+    "feedback_anchor": "feedback"
+  },
+  "paired_budget_analysis": {
+    "stage": "Analysis 4",
+    "published_date": "2026-12-13",
+    "source_run": "runs/paired_test_30pct_119docs_tol5",
+    "dev_source_run": "runs/paired_dev_30pct_61docs_tol5",
+    "report": "results/analysis4/report.md",
+    "run_manifest": "results/analysis4/manifest.json",
+    "context_index": "results/analysis4/context_index.jsonl",
+    "input_sha256": "99782de5d0f7f50c7aa736ffa5e31db8de4c56978d6327c5ed3cf9625d8e05c3",
+    "config_sha256": "22c57f6136f7587208e3d491f2db01466a6885a3d816917c4c07ac195294421a",
+    "original_source": "fresh",
+    "original_matches_main": 2023,
+    "selections": 476,
+    "contexts": 595,
+    "judgment_records": 10115,
+    "model_judgments": 10098,
+    "compression_failed_items": 17,
+    "parse_failed_items": 0,
+    "empty_selections": 2,
+    "numeric_checks_passed": false,
+    "matched_documents": {
+      "extractive_general": 73,
+      "extractive_priority": 94
+    },
+    "model_inference_during_publication": false
   }
 }
