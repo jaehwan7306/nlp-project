@@ -1,6 +1,6 @@
 # 메인 실험 · 질문 17개 제공 효과
 
-[공개 결과 목록](../README.md) · [실험 결과 요약](../../docs/RESULTS.md)
+[공개 결과 목록](../../README.md) · [실험 결과 요약](../../../docs/RESULTS.md)
 
 2026-11-16에 저장 결과를 비교했다. Q0는 질문 없는 압축이고, Q17은 같은 계약서와 압축 방법에 고정 17개 가설 목록을 제공한 실행이다. 이 보고서는 메인 비교인 Q17−Q0를 설명한다.
 
@@ -37,7 +37,7 @@ Original은 63.72% (1289/2,023), Macro-F1 0.5255다. Q17 Naive는 Original보다
 | 추출형·일반 | 83.96% | 48.52% | 90.60% | 46.98% | 118/119 |
 | 추출형·보존 우선 | 76.91% | 49.37% | 79.89% | 49.77% | 119/119 |
 
-Naive는 평균 길이가 늘지 않은 상태에서 성능이 올랐다. 다만 119문서 중 107문서는 두 실행의 보존율 차이가 5%p보다 컸다. 따라서 평균 일치만으로 문서별 길이가 통제됐거나 길이와 무관한 효과라고 주장할 수 없다. 추출형·일반은 평균 약 35.44%p, 보존 우선은 약 27.54%p 적게 남겼다. 질문 목록이 선택을 더 좁히는 방향으로 작동했을 가능성이 있지만, 근거 대조 결과는 [Analysis 3](../evidence/report.md)에 정리했다.
+Naive는 평균 길이가 늘지 않은 상태에서 성능이 올랐다. 다만 119문서 중 107문서는 두 실행의 보존율 차이가 5%p보다 컸다. 따라서 평균 일치만으로 문서별 길이가 통제됐거나 길이와 무관한 효과라고 주장할 수 없다. 추출형·일반은 평균 약 35.44%p, 보존 우선은 약 27.54%p 적게 남겼다. 질문 목록이 선택을 더 좁히는 방향으로 작동했을 가능성이 있지만, 근거 대조 결과는 [Analysis 3](../../analysis3/report.md)에 정리했다.
 
 **라벨별 변화가 보여 주는 경향**
 
@@ -125,16 +125,16 @@ Q17 압축 실패 0건, 판단 파싱 실패 0건이고 모든 판단은 eos로 
 
 “고정 17개 가설 목록을 압축 단계에 제공했을 때 일반 생성형 조건의 정확도는 2.62%p 개선됐지만 다른 방법에서 일관된 개선은 관측되지 않았다. 추출형에서는 출력 길이와 Entailment Recall이 함께 감소했다. 질문 목록 제공은 길이뿐 아니라 생성형의 번호 포함·원문 단위 보존 등 출력 방식도 바꿨다. 따라서 이 결과는 자연 출력에서의 질문 목록 제공 효과이며, 동일 길이에서 질문의 관련 정보 선택 능력만 분리한 결과는 아니다.”
 
-자연 길이에서 관찰한 결과를 그대로 보존했다. 이후 [Analysis 2](../position/report.md)에서 근거 위치를 바꿔 진단했고, [Analysis 3](../evidence/report.md)에서 근거 구절을 대조했다. [Analysis 4](../analysis4/report.md)에서는 추출형에 문서·방법별 공통 예산을 적용했다. [전체 처리 시간과 실패율](../../docs/RESEARCH_QUESTION_RESULTS.md#resources) · [생성형 출력 점검](../../docs/RESULTS.md#quality)
+자연 길이에서 관찰한 결과를 그대로 보존했다. 이후 [Analysis 2](../../analysis2/report.md)에서 근거 위치를 바꿔 진단했고, [Analysis 3](../../analysis3/report.md)에서 근거 구절을 대조했다. [Analysis 4](../../analysis4/report.md)에서는 추출형에 문서·방법별 공통 예산을 적용했다. [전체 처리 시간과 실패율](../../../docs/final_report.md#resources) · [생성형 출력 점검](../../../docs/RESULTS.md#quality)
 
 **공개 결과와 출처**
 
-- [Original·Q0 성능](../main/metrics.csv) · [문항별 예측](../main/predictions.csv)
-- [Q17−Q0 질문 효과](../questions17/question_effects.csv) · [Q17 문항별 예측](../questions17/predictions.csv)
-- [라벨 변화](../questions17/question_label_effects.csv) · [실행 시간](../questions17/question_times.csv)
+- [Original·Q0 성능](../q0/metrics.csv) · [문항별 예측](../q0/predictions.csv)
+- [Q17−Q0 질문 효과](../q17/question_effects.csv) · [Q17 문항별 예측](../q17/predictions.csv)
+- [라벨 변화](../q17/question_label_effects.csv) · [실행 시간](../q17/question_times.csv)
 - [문서별 변화](document_effects.json) · [가설별 변화](hypothesis_effects.json)
 - [형식 점검 정의와 요약](format_audit_summary.json) · [입력 해시 표본 점검](prompt_check.json)
 - [분석 집계](summary.json) · [PNG 그림](comparison.png) · [PDF 그림](comparison.pdf)
-- [공개 파일의 원본·공개본 SHA256](../manifest.json) · [실행 재현 안내](../../docs/REPRODUCIBILITY.md)
+- [공개 파일의 원본·공개본 SHA256](../../manifest.json) · [실행 재현 안내](../../../docs/reproduction.md)
 
 공개본은 로컬 분석 보고서의 수치를 유지하고 출처 링크를 공개 파일로 연결했다. CSV는 원본 바이트를 유지했다. JSON의 로컬 컴퓨터 경로는 프로젝트 상대경로로 정리했다. 원문 계약서·모델 캐시·전체 토큰 로그를 포함한 원시 run은 별도로 보관하며, 그 journal 해시는 manifest.json에 남겼다. 이 보고서의 형식 점검·부분집합은 사후 탐색으로 주 비교와 구분한다.

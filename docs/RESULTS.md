@@ -1,10 +1,10 @@
 # 메인 실험 상세 결과 · Q0 대 Q17
 
-[프로젝트 개요](../README.md) · [연구 질문별 결과 보고서](RESEARCH_QUESTION_RESULTS.md) · [공개 결과 파일·그림](../results/README.md)
+[프로젝트 개요](../README.md) · [연구 질문별 결과 보고서](final_report.md) · [공개 결과 파일·그림](../results/README.md)
 
-메인 실험은 **질문 없이 압축한 Q0와 고정 17개 가설을 제공한 Q17**을 같은 문항에서 비교한다. 계약서 원문을 판단한 Original은 기준선이다. 가설을 8개만 제공했을 때의 변화는 Analysis 1에서 다룬다. [Analysis 1 · Q8](../results/questions8/report.md)
+메인 실험은 **질문 없이 압축한 Q0와 고정 17개 가설을 제공한 Q17**을 같은 문항에서 비교한다. 계약서 원문을 판단한 Original은 기준선이다. 가설을 8개만 제공했을 때의 변화는 Analysis 1에서 다룬다. [Analysis 1 · Q8](../results/analysis1/report.md)
 
-[정확도·평균 토큰·시간·실패율을 한 표에서 보기](RESEARCH_QUESTION_RESULTS.md#resources) · [Analysis 4 공통 예산 비교](../results/analysis4/report.md)
+[정확도·평균 토큰·시간·실패율을 한 표에서 보기](final_report.md#resources) · [Analysis 4 공통 예산 비교](../results/analysis4/report.md)
 
 ## 데이터와 실행 범위
 
@@ -27,7 +27,7 @@
 
 Q0의 추출형·일반 압축에 실패한 문서의 17문항은 오답으로 기록했다. Q17은 새 모델 판단 8,092회를 완료했다.
 
-실행 모델은 Qwen2.5-7B-Instruct / Qwen3-8B이며 NF4 4bit·bfloat16·명시적 greedy를 사용했다. 실제 환경은 Python 3.11.9, PyTorch 2.8.0+cu128, NVIDIA GeForce RTX 5070이었다. 고정 리비전과 재현 절차는 [실행 안내](REPRODUCIBILITY.md)에 있다.
+실행 모델은 Qwen2.5-7B-Instruct / Qwen3-8B이며 NF4 4bit·bfloat16·명시적 greedy를 사용했다. 실제 환경은 Python 3.11.9, PyTorch 2.8.0+cu128, NVIDIA GeForce RTX 5070이었다. 고정 리비전과 재현 절차는 [실행 안내](reproduction.md)에 있다.
 
 <a id="main-질문-없는-압축"></a>
 <a id="q0"></a>
@@ -73,7 +73,7 @@ Q0의 추출형·일반 압축에 실패한 문서의 17문항은 오답으로 �
 
 Naive는 정답이 1,235개에서 1,288개로 53개 늘었다. Entailment +43개, Contradiction +11개, NotMentioned −1개였다. 정확도는 Original의 1,289개 정답과 한 개 차이지만, Original 정답 146개를 놓치고 기존 오답 145개를 새로 맞힌 결과다. Original 정답 유지율은 88.67%이므로 두 조건의 판단이 같다고 볼 수 없다.
 
-Contextualized는 Entailment 정답이 62개 늘었지만 NotMentioned 정답이 72개 줄어 전체 이득이 없었다. 추출형은 남긴 분량과 Entailment 정답이 함께 감소했고 NotMentioned 예측이 늘었다. 근거가 남은 상태의 오판과 근거 누락이 동반된 오판은 [Analysis 3](../results/evidence/report.md)에서 구분했다.
+Contextualized는 Entailment 정답이 62개 늘었지만 NotMentioned 정답이 72개 줄어 전체 이득이 없었다. 추출형은 남긴 분량과 Entailment 정답이 함께 감소했고 NotMentioned 예측이 늘었다. 근거가 남은 상태의 오판과 근거 누락이 동반된 오판은 [Analysis 3](../results/analysis3/report.md)에서 구분했다.
 
 CI는 같은 문서의 17문항을 함께 추출하는 paired 문서 부트스트랩 10,000회·seed 42·percentile 95% 방식이다. Macro-F1도 매 반복 재계산한다. Naive의 정확도·Macro-F1 개선 CI는 0을 포함하지 않는다. 추출형·보존 우선은 정확도 차이 CI가 음수지만 Macro-F1 차이 CI는 0을 포함한다. 다중 비교를 보정하지 않은 탐색적 결과다.
 
@@ -93,7 +93,7 @@ CI는 같은 문서의 17문항을 함께 추출하는 paired 문서 부트스�
 - 반복 구간은 공백으로 나눈 연속 20개 단어가 서로 겹치지 않는 위치에 두 번 이상 똑같이 나타난 출력이다. 대소문자와 문장부호를 유지했다. 이 사후 점검에는 원문에 있는 정당한 반복도 포함될 수 있고, 한 출력이 두 열에 함께 집계될 수 있다.
 - 조건별 30건씩 총 180건의 익명 검토 양식을 준비했다. 검토 완료 행은 0건이다. 환각·불필요한 반복·실제 절삭 빈도는 미측정이며, 예비 실행에서 길이 제한이 오류를 얼마나 늘렸는지도 추정하지 않았다.
 
-[자동 점검 CSV](../results/analysis/generation_checks.csv) · [판정 코드](../verify_results.py) · [검토 절차](LOCAL_FOLLOWUP.md#existing) · [사람이 확인한 사례](../results/evidence/report.md#cases)
+[자동 점검 CSV](../results/main/comparison/generation_checks.csv) · [판정 코드](../verify_results.py) · [검토 절차](LOCAL_FOLLOWUP.md#existing) · [사람이 확인한 사례](../results/analysis3/report.md#cases)
 
 **생성형 출력 방식이 크게 달라졌다.** 원래 프롬프트는 원문 단위 ID를 출력하지 않도록 했지만 질문 제공 후 번호와 원문 본문을 남긴 사례가 많았다.
 
@@ -121,9 +121,9 @@ CI는 같은 문서의 17문항을 함께 추출하는 paired 문서 부트스�
 
 > 고정 17개 가설 목록 제공은 Naive의 판단 성능을 개선했지만, 다른 방법에서 일관된 개선은 나타나지 않았다. 추출형에서는 선택 분량과 Entailment Recall이 함께 감소했다. 질문 제공은 생성형의 원문 번호·본문 보존 등 출력 방식도 바꿨으므로, 같은 길이에서 관련 정보 선택 능력만 분리한 결과로 해석하지 않는다.
 
-완료한 Analysis 3에서 Q0·Q17 동일 문항의 평균 Gold 근거 보존율은 추출형·일반 **87.64% → 64.57%**, 보존 우선 **88.48% → 64.80%**였다. 출력 분량과 근거가 함께 줄었고, 근거가 덜 남은 집단에서 오답이 더 자주 관찰됐다. 생성형의 조건·예외 누락과 의미 변경은 사례별로 대조했다. [Analysis 3 · 근거 보존과 오류](../results/evidence/report.md)
+완료한 Analysis 3에서 Q0·Q17 동일 문항의 평균 Gold 근거 보존율은 추출형·일반 **87.64% → 64.57%**, 보존 우선 **88.48% → 64.80%**였다. 출력 분량과 근거가 함께 줄었고, 근거가 덜 남은 집단에서 오답이 더 자주 관찰됐다. 생성형의 조건·예외 누락과 의미 변경은 사례별로 대조했다. [Analysis 3 · 근거 보존과 오류](../results/analysis3/report.md)
 
-완료한 Analysis 2의 압축 없는 근거 앞배치 실험은 동일 1,157문항에서 **50.73% → 56.70%**를 기록했다. 압축 실험의 추출형은 자연 순서보다 **4.65~7.76%p** 높았으며, 이 비교에는 출력 길이·내용 변화와 RTX 5070·4070의 환경 차이가 포함된다. [Analysis 2 · 근거 앞배치와 해석 범위](../results/position/report.md)
+완료한 Analysis 2의 압축 없는 근거 앞배치 실험은 동일 1,157문항에서 **50.73% → 56.70%**를 기록했다. 압축 실험의 추출형은 자연 순서보다 **4.65~7.76%p** 높았으며, 이 비교에는 출력 길이·내용 변화와 RTX 5070·4070의 환경 차이가 포함된다. [Analysis 2 · 근거 앞배치와 해석 범위](../results/analysis2/report.md)
 
 ## Analysis 4와 함께 읽기
 
@@ -131,11 +131,11 @@ Main의 추출형·일반과 보존 우선에서 질문 제공 후 정확도는 
 
 ## 결과 출처와 재현 자료
 
-성능·길이·시간 CSV, 집계 JSON, 상세 분석과 PNG/PDF 그림을 공개했다. Q0와 Q17의 문항별 예측 파일에는 각 10,115행이 있으며, 문서·조건·가설 ID, Gold, 예측, 상태, 판단 시간을 담고 있다. [공개 결과 폴더](../results/README.md) · [Original·Q0 문항별 예측](../results/main/predictions.csv) · [Q17 문항별 예측](../results/questions17/predictions.csv)
+성능·길이·시간 CSV, 집계 JSON, 상세 분석과 PNG/PDF 그림을 공개했다. Q0와 Q17의 문항별 예측 파일에는 각 10,115행이 있으며, 문서·조건·가설 ID, Gold, 예측, 상태, 판단 시간을 담고 있다. [공개 결과 폴더](../results/README.md) · [Original·Q0 문항별 예측](../results/main/q0/predictions.csv) · [Q17 문항별 예측](../results/main/q17/predictions.csv)
 
 CSV는 원본 바이트를 유지했고 JSON의 로컬 컴퓨터 경로와 보고서 링크는 공개 구조에 맞게 정리했다. 파일별 원본·공개본 SHA256과 변환 내역은 [manifest.json](../results/manifest.json)에 기록했다.
 
-같은 문항에서 근거를 대조할 수 있도록 원문과 Gold Evidence, Q0·Q17의 실제 압축 문맥을 공개 결과에 포함했다. 아래는 각 자료를 만든 로컬 실행 경로다. [공개 결과 전체](../results/README.md) · [팀 분석용 입력](REPRODUCIBILITY.md#team-data)
+공개 결과에 Q0·Q17의 문맥 색인과 예측을 담았다. 원문과 Gold Evidence, 추출문은 [공식 자료와 제외 기록](../data/README.md)으로 복원한다. 생성형 본문은 팀에서 따로 보관한다. 아래는 각 자료를 만든 로컬 실행 경로다. [공개 결과 전체](../results/README.md) · [팀 분석용 입력](reproduction.md#team-data)
 
 | 위치 | 내용 |
 |---|---|

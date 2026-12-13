@@ -5,9 +5,10 @@ from collections import defaultdict
 from html import escape
 
 from contract_experiment import CONDITIONS
-from contract_experiment.storage import read_csv, read_json, read_jsonl, run_lock, write_json
+from contract_experiment.storage import file_hash, read_csv, read_json, read_jsonl, run_lock, write_json
+from scripts.restore_contexts import load_generated, restore_all
 from .analysis import avg, evidence, q8_effects, resource, save
-from .state import RESULTS, RUNS, dataset, records, settings
+from .state import NATURAL, RESULTS, RUNS, TEST, dataset, records
 
 REVIEW_FIELDS = ("hallucination", "repetition", "truncation", "omission", "distortion")
 
@@ -62,24 +63,25 @@ def review_packet(folder, docs, summaries):
     (folder / "read.html").write_text("\n".join(page) + "</body></html>", encoding="utf-8")
 
 
-def historical(out, config):
+def historical(out, config, generated=None):
     data = dataset(False)
     docs = {d["key"]: d for d in data["documents"]}
     summaries, table, errors = {}, [], []
-    folders = {"q0": "main", "q8": "questions8", "q17": "questions17"}
-    position = RESULTS / "position"
-    used = [RESULTS / f / name for f in folders.values() for name in ("contexts.jsonl", "predictions.jsonl")]
-    used += [RESULTS / "questions8/assignment.json", RESULTS / "dataset.json",
-             position / "union_resources.csv", position / "union_metrics.csv"]
+    position = RESULTS / "analysis2"
+    assignment = RESULTS / "analysis1/assignment.json"
+    used = [RESULTS / f / name for f in NATURAL.values() for name in ("context_index.jsonl", "predictions.jsonl")]
+    used += [assignment, position / "union_resources.csv", position / "union_metrics.csv"]
     inputs = records(used)
-    for q, folder in folders.items():
-        contexts = read_jsonl(RESULTS / folder / "contexts.jsonl")
+    inputs["private/restored/dataset.json"] = file_hash(TEST)
+    restored, _ = restore_all(data, generated)
+    for q, folder in NATURAL.items():
+        contexts = restored[q]
         rows = read_jsonl(RESULTS / folder / "predictions.jsonl")
         if q == "q0":
             original = {(r["document"], r["hypothesis"]): r["prediction"] == r["gold"]
                         for r in rows if r["condition"] == "original"}
         if q == "q8":
-            q8_effects(out, rows, read_json(RESULTS / "questions8/assignment.json"), CONDITIONS[1:], config["analysis"])
+            q8_effects(out, rows, read_json(assignment), CONDITIONS[1:], config["analysis"])
         for method in CONDITIONS if q == "q0" else CONDITIONS[1:]:
             ctxs = [c for c in contexts if c["condition"] == method]
             selected = [r for r in rows if r["condition"] == method]
@@ -122,15 +124,23 @@ def historical(out, config):
                       "total_seconds": total, "failed_questions": failed,
                       "parse_failed": invalid - failed, "invalid_rate": invalid / n})
     save(out / "front_metrics.csv", front)
-    review_packet(out / "review", docs, summaries)
+    if generated:
+        review_packet(out / "review", docs, summaries)
     write_json(out / "sources.json", {"inputs": inputs, "bootstrap": config["analysis"],
                "units": "fractions, seconds, Qwen3 tokens", "model_inference": False,
-               "manual_review": "seed 42, same 30 documents in six arms. No automatic labels."})
+               "manual_review": "seed 42, 30 documents in six arms. No automatic labels." if generated else None})
 
 
-def prepare():
+def prepare(archive=None, runs=None):
     out = RUNS / "followup_existing"
     out.mkdir(exist_ok=True, parents=True)
+    generated = load_generated(archive, runs)
+    if (archive or runs) and not generated:
+        raise ValueError("No summaries in the private input.")
     with run_lock(out):
-        historical(out, settings()[0])
-    print(f"Existing results and manual review files: {out}\nNo model inference.")
+        historical(out, read_json(RESULTS / "analysis4/manifest.json")["config"], generated)
+    print(f"Recomputed tables: {out}\nNo model inference.")
+    if generated:
+        print(f"Blind review: {out / 'review/read.html'}")
+    else:
+        print("Manual review skipped. Supply --runs or --generated to include private summaries.")

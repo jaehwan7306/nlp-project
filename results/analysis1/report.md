@@ -1,6 +1,6 @@
 # Analysis 1 · 문서마다 가설 8개 제공
 
-[공개 결과 목록](../README.md) · [연구 질문별 해석](../../docs/RESEARCH_QUESTION_RESULTS.md) · [Q8 재현 명령](../../docs/REPRODUCIBILITY.md#questions8)
+[공개 결과 목록](../README.md) · [연구 질문별 해석](../../docs/final_report.md) · [Q8 재현 명령](../../docs/reproduction.md#questions8)
 
 메인 실험의 Q0와 Q17을 기준으로, 압축기에 가설 8개를 제공한 Q8에서 판단 성능이 어떻게 달라졌는지 살핀다. ContractNLI Test **119개 계약서**마다 가설을 배정했고, 같은 문서의 네 압축 방법은 같은 목록을 봤다. 모든 조건에서 같은 17개 가설을 평가했다.
 
@@ -21,7 +21,7 @@
 
 두 변화량의 차이는 (제공 문항에서 Q8−Q0) − (미제공 문항에서 Q8−Q0)다. 한 계약서의 두 집단에 똑같은 복원추출 횟수를 적용해 10,000회 계산했다. Naive의 4.39%p는 두 집단의 개선 폭 차이다. 전체 정확도 상승은 1.04%p였다. 두 추출형은 제공한 쪽도 하락했고, 미제공 쪽에서 더 크게 하락했다.
 
-신뢰구간은 문서를 다시 뽑을 때의 불확실성을 담는다. 다른 가설 조합에 대한 반복 실행은 하지 않았다. [두 변화량의 차이 CSV](difference_of_changes.csv) · [집계 구현](../../followup/analysis.py) · [길이·시간·실패율](../../docs/RESEARCH_QUESTION_RESULTS.md#resources)
+신뢰구간은 문서를 다시 뽑을 때의 불확실성을 담는다. 다른 가설 조합에 대한 반복 실행은 하지 않았다. [두 변화량의 차이 CSV](difference_of_changes.csv) · [집계 구현](../../followup/analysis.py) · [길이·시간·실패율](../../docs/final_report.md#resources)
 
 ## 정확도와 같은 문항에서의 변화
 
@@ -42,10 +42,10 @@
 | 추출형·보존 우선 | Q8 제공 | 952 | 62.18% | 60.92% | 59.98% | -1.26 [-3.78, +1.16] | +0.95 [-1.37, +3.36] |
 | 추출형·보존 우선 | Q8 미제공 | 1,071 | 62.09% | 58.26% | 59.94% | -3.83 [-6.26, -1.31] | -1.68 [-4.11, +0.65] |
 
-**%p**는 두 정확도의 차이다. 95% 신뢰구간은 고정한 Q8 배정에서 같은 계약서의 문항을 묶어 10,000번 복원추출한 탐색적 범위다. 보존율과 Macro-F1을 포함한 해석은 [연구 질문별 결과 보고서](../../docs/RESEARCH_QUESTION_RESULTS.md)에 있다.
+**%p**는 두 정확도의 차이다. 95% 신뢰구간은 고정한 Q8 배정에서 같은 계약서의 문항을 묶어 10,000번 복원추출한 탐색적 범위다. 보존율과 Macro-F1을 포함한 해석은 [연구 질문별 결과 보고서](../../docs/final_report.md)에 있다.
 
 ## 실행 기록과 출처
 
 Q8에서 476건을 새로 압축했고, 네 압축 방법의 판단 기록 8,092건을 만들었다. 압축 실패에 해당하는 34문항은 오답으로 기록했으며, 새 판단 모델 호출은 8,058회였다. 원문 기준선의 2,023건은 Main에서 재사용했다.
 
-표의 출처는 `runs/questions8/results/subset_report.md`에 저장된 집계다. [원본 집계](subset_report.md) · [실제 문맥](contexts.jsonl) · [문항별 판단 JSONL](predictions.jsonl) · [문항별 비교 CSV](paired_predictions.csv) · [공통 Gold Evidence](../dataset.json) · [결과 파일 출처와 해시](../manifest.json)
+표의 출처는 `runs/questions8/results/subset_report.md`에 저장된 집계다. [원본 집계](subset_report.md) · [압축 결과 색인](context_index.jsonl) · [문항별 판단 JSONL](predictions.jsonl) · [문항별 비교 CSV](paired_predictions.csv) · [원문·Gold Evidence 복원](../../data/README.md) · [결과 파일 출처와 해시](../manifest.json)

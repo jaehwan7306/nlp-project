@@ -1,6 +1,6 @@
 # Analysis 4 · 추출형 압축의 길이를 맞추면 질문이 도움이 될까?
 
-[종합 보고서](../../docs/RESEARCH_QUESTION_RESULTS.md) · [분석 파일](../README.md#analysis-4) · [실행과 검증](../../docs/LOCAL_FOLLOWUP.md) · [프롬프트와 조합 코드](../../followup/protocol.py)
+[종합 보고서](../../docs/final_report.md) · [분석 파일](../README.md#analysis-4) · [실행과 검증](../../docs/LOCAL_FOLLOWUP.md) · [프롬프트와 조합 코드](../../followup/protocol.py)
 
 **질문을 받은 추출형은 비슷한 분량 안에 정답 근거를 더 많이 남겼다. 정확도 향상 폭에는 불확실성이 남았다.** 길이 기준을 충족한 계약서에서 일반 추출형은 1,241문항 중 정답이 1개, 보존 우선 추출형은 1,598문항 중 25개 늘었다. 두 정확도 차이의 95% 신뢰구간은 모두 0을 포함한다.
 

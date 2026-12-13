@@ -1,0 +1,49 @@
+{
+  "dataset": "ContractNLI",
+  "source": "https://stanfordnlp.github.io/contract-nli/resources/contract-nli.zip",
+  "split": "test",
+  "source_file": "test.json",
+  "source_sha256": "460267b56052a2dc5aead98eb35eadef9e6734d5723d37b4a9790e410f812387",
+  "official_documents": 123,
+  "excluded_ids": [
+    97,
+    444,
+    537,
+    539
+  ],
+  "decisions": [
+    {
+      "ids": [
+        52,
+        97
+      ],
+      "kept": [
+        52
+      ],
+      "reason": "exact_duplicate"
+    },
+    {
+      "ids": [
+        395,
+        444
+      ],
+      "kept": [
+        395
+      ],
+      "reason": "reviewed_duplicate"
+    },
+    {
+      "ids": [
+        537,
+        539
+      ],
+      "kept": [],
+      "reason": "conflicting_annotations"
+    }
+  ],
+  "documents": 119,
+  "hypotheses_per_document": 17,
+  "items": 2023,
+  "order": "ascending numeric document ID",
+  "prepared_test_sha256": "99782de5d0f7f50c7aa736ffa5e31db8de4c56978d6327c5ed3cf9625d8e05c3"
+}

@@ -8,17 +8,13 @@ from contract_experiment.runtime import load_tokenizer, render, token_count
 from contract_experiment.settings import ROOT, code_hashes, environment, load_config, validate_models
 from contract_experiment.storage import digest, file_hash, read_json, write_csv, write_json
 from memory_support.attention import policy_spec
+from scripts.restore_contexts import EXCLUSIONS, NATURAL, RESTORED, RESULTS
 from .protocol import BUDGET_ARMS, choose_documents, q8_assignment, ranking_messages
 
-RESULTS = ROOT / "results"
-# Earlier project downloads have an older results index. Keep that snapshot intact.
-LOCAL_INPUTS = ROOT / "prepared" / "followup_inputs" / "results"
-if not (RESULTS / "dataset.json").is_file() and (LOCAL_INPUTS / "manifest.json").is_file():
-    RESULTS = LOCAL_INPUTS
 RUNS = ROOT / "runs"
 CHECKS = RUNS / "paired_checks"
 DEV = ROOT / "prepared/dev.json"
-TEST = RESULTS / "dataset.json"
+TEST = RESTORED / "dataset.json"
 LOCK = ROOT / "model_lock.json"
 REVISIONS = {"compressor": "a09a35458c702b33eeacc393d103063234e8bc28",
              "judge": "b968826d9c46dd6066d109eabc6255188de91218"}
@@ -86,7 +82,10 @@ def dataset(dev):
             raise ValueError("Expected the full official Dev split.")
         write_json(DEV, candidate)
     if not dev:
-        records([TEST])
+        if not TEST.is_file():
+            raise FileNotFoundError("Restore the reviewed Test input with python scripts/restore_contexts.py")
+        if file_hash(TEST) != read_json(EXCLUSIONS)["prepared_test_sha256"]:
+            raise ValueError("Restored Test input changed. Check data/exclusions.json.")
     data = read_json(DEV if dev else TEST)
     keys = {d["key"] for d in data["documents"]}
     split = "dev" if dev else "test"
@@ -149,7 +148,7 @@ def check():
     if list(dev["hypotheses"].items()) != list(test["hypotheses"].items()):
         raise ValueError("Dev/Test hypotheses differ.")
     keys = [d["key"] for d in test["documents"]]
-    if q8_assignment(keys, test["hypotheses"], 42) != read_json(RESULTS / "questions8/assignment.json"):
+    if q8_assignment(keys, test["hypotheses"], 42) != read_json(RESULTS / "analysis1/assignment.json"):
         raise ValueError("Cannot reproduce the seed-42 assignment.")
     lengths = []
     for data in (dev, test):
@@ -173,7 +172,7 @@ def check():
 
 
 def code_identity():
-    files = [ROOT / "run_followup.py"]
+    files = [ROOT / "run_followup.py", ROOT / "scripts/restore_contexts.py", EXCLUSIONS]
     for subdir in ("followup", "question_support", "question_subset"):
         files.extend(sorted((ROOT / subdir).glob("*.py")))
     return {**code_hashes(), **policy_spec()["sources"],
@@ -202,7 +201,7 @@ def plan(args):
     else:
         arms = BUDGET_ARMS
         name = f"paired_{args.command}_{percent}pct_{count}docs_tol{tolerance}"
-    refs = [RESULTS / f / "predictions.jsonl" for f in ("main", "questions17")] if q8 else []
+    refs = [RESULTS / NATURAL[a] / "predictions.jsonl" for a in ("q0", "q17")] if q8 else []
     conditions = list(arms) if q8 or dev else ["original", *arms]
     frozen = {
         "mode": args.command, "document_keys": keys, "conditions": conditions,

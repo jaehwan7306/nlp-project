@@ -9,7 +9,7 @@ from contract_experiment.metrics import confusion_counts, scores
 from contract_experiment.storage import read_jsonl, unique_index, write_csv, write_json
 from question_subset.comparison import bootstrap_weights, effect, pair_predictions
 from .protocol import EXTRACTIVE, length_match
-from .state import RESULTS
+from .state import NATURAL, RESULTS
 
 KEY = ("document", "condition", "hypothesis")
 
@@ -266,8 +266,8 @@ def budget_results(out, frozen, data, contexts, predictions, pairs):
 def q8_effects(out, rows, assignment, methods, config):
     """Compute D with a shared document draw for shown and omitted changes."""
     sources = {}
-    for arm, folder in (("q0", "main"), ("q17", "questions17")):
-        sources[arm] = [r for r in read_jsonl(RESULTS / folder / "predictions.jsonl") if r["condition"] in methods]
+    for arm in ("q0", "q17"):
+        sources[arm] = [r for r in read_jsonl(RESULTS / NATURAL[arm] / "predictions.jsonl") if r["condition"] in methods]
     sources["q8"] = [r for r in rows if r["condition"] in methods]
     pairs = pair_predictions(sources, assignment["by_document"])
     keys = sorted(assignment["by_document"])

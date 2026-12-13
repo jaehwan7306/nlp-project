@@ -4,4 +4,5 @@ results/** -text
 requirements.txt text eol=lf
 *.toml text eol=lf
 docs/model_revisions.json text eol=lf
-docs/RESEARCH_QUESTION_RESULTS.md text eol=lf
+docs/final_report.md text eol=lf
+data/exclusions.json text eol=lf

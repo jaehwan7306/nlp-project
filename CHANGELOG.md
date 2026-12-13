@@ -1,9 +1,16 @@
 # 변경 이력
 
+## 2026-12-13 · 공개 결과와 로컬 원문 분리
+
+- [Main](results/main/)에서 Q0·Q17·비교표를 함께 관리하고 [Analysis 1~4](results/README.md)는 번호별로 정리했다. 기존 성능·비용·예측 표의 값은 유지했다.
+- 공식 원문과 생성형 요약은 로컬에서 보관한다. [제외 사유](data/README.md)와 문맥 색인으로 입력 119개와 정상 추출 1,186건의 해시를 대조한다. 과거 커밋은 변경하지 않았다.
+- [Analysis 3 노트북](results/analysis3/analysis3.ipynb)의 출력을 지우고 데이터를 로컬에서 읽도록 수정했다. [CPU 검증](docs/LOCAL_FOLLOWUP.md#verify)과 [남은 사람 검토](docs/next_steps.md)를 분리했다.
+- 기존 실행의 모델 설정과 성능은 그대로다. 재개 시에는 해당 실행 시점의 코드와 환경을 사용한다. 이번 변경은 공개 파일을 읽는 경로와 후속 실행기의 소스 해시에 영향을 준다.
+
 ## 2026-12-13 · Analysis 4 공개와 종합 보고서 보완
 
 - [추출형 공통 예산 보고서](results/analysis4/report.md), 실제 실행 코드와 설정, Dev 진단, Test 선택·문맥 색인 및 전체 10,115개 판단을 공개했다. 자연 길이 Main의 기존 수치는 유지했다.
-- [종합 보고서](docs/RESEARCH_QUESTION_RESULTS.md)에 Q8 제공·미제공 문항의 변화량 차이, 조건별 토큰 수·시간·실패율, 근거 수준별 오류와 매칭 한계를 반영했다.
+- [종합 보고서](docs/final_report.md)에 Q8 제공·미제공 문항의 변화량 차이, 조건별 토큰 수·시간·실패율, 근거 수준별 오류와 매칭 한계를 반영했다.
 - [공개 결과 검증](verify_results.py)과 [재현 명령](docs/LOCAL_FOLLOWUP.md)을 추가했다. 생성형 자동 점검과 미완료 사람 검토, Q8 단일 배정의 범위를 구분했다.
 - D029에 Dev 점검과 Test 진행 결정을, D030에 공개 범위와 검증 방법을 기록했다.
 
@@ -66,20 +73,20 @@
 ## 2026-11-16 · 과거 설계와 현행 설계 구분
 
 - 비로그인 공개 주소에서 최신 README·결과 페이지의 HTTP 200 및 인증 API와 같은 main 커밋을 확인.
-- LongLLMLingua를 설명하는 `design/DESIGN_COMPARISON.md` 상단에 과거 발표자료 비교 기록임을 표시하고 현행 개요·설계·결과 링크 추가.
+- LongLLMLingua를 설명하는 `docs/design_comparison.md` 상단에 과거 발표자료 비교 기록임을 표시하고 현행 개요·설계·결과 링크 추가.
 - README의 비교 문서 링크에도 과거 자료임을 명시. 실험 코드·설정·결과·공개 설정 변경 없음.
 
 ## 2026-11-16 · 사용자 승인에 따라 문항별 Gold·예측 공개
 
 - 사용자가 공개 GitHub에 문항별 Gold 정답·모델 예측 CSV를 올리도록 명시적으로 승인.
-- `results/main/predictions.csv`, `results/questions17/predictions.csv` 추가. 각 10,115행의 원본 바이트를 유지하고, Q17의 재사용 Original 2,023건 동일성 검증.
+- `results/main/q0/predictions.csv`, `results/main/q17/predictions.csv` 추가. 각 10,115행의 원본 바이트를 유지하고, Q17의 재사용 Original 2,023건 동일성 검증.
 - 결과 목록·상세 분석·요약 문서에서 CSV 링크 연결. manifest의 공개 범위와 총 결과 파일 수를 30개로 갱신.
 - D018에 공개 승인과 포함 열·건수·원본 보존을 기록. 실험 소스·설정·기존 run을 수정하거나 모델을 재실행하지 않음.
 
 ## 2026-11-16 · Main·Q17 실제 결과 파일 공개
 
-- `results/main/`, `results/questions17/`에 성능·길이·혼동행렬·시간 CSV와 집계 JSON·보고서 공개. 문항별 Gold·예측 CSV는 로컬 원본 run에 보관.
-- `results/analysis/`에 질문 효과 상세 분석, 문서·가설별 변화, 출력 형식 점검 요약과 비교 PNG/PDF 공개.
+- `results/main/q0/`, `results/main/q17/`에 성능·길이·혼동행렬·시간 CSV와 집계 JSON·보고서 공개. 문항별 Gold·예측 CSV는 로컬 원본 run에 보관.
+- `results/main/comparison/`에 질문 효과 상세 분석, 문서·가설별 변화, 출력 형식 점검 요약과 비교 PNG/PDF 공개.
 - 결과 파일 28개의 출처·원본/공개본 SHA256·변환 내역을 `results/manifest.json`에 기록. CSV는 원본 바이트 유지, 일부 JSON의 로컬 경로와 보고서 링크만 공개 구조에 맞게 정리.
 - README와 결과·재현 문서에서 실제 파일로 연결. Main·Q17 각각 10,115개 예측 기록, 동일한 Original 2,023건과 결과 파일 해시 검증.
 - 실험 소스·설정·원본 run은 변경하지 않고 완료 결과를 복사. 모델 추론이나 새 실험을 실행하지 않음.
@@ -88,7 +95,7 @@
 
 - README를 전체 데이터 처리·Dev·Main·질문 제공·평가 파이프라인과 조건 설명 중심으로 축약.
 - `docs/RESULTS.md`에 현재 119문서 Main·Q17 성능, 실제 보존율, 제외 결정, 출력 형식 변화와 해석 범위를 정리.
-- `docs/REPRODUCIBILITY.md`에 환경·수동 검수·Dev·전체 문맥 Main·Q17·중단 재개·결과 확인 명령을 모으고 README에서 연결.
+- `docs/reproduction.md`에 환경·수동 검수·Dev·전체 문맥 Main·Q17·중단 재개·결과 확인 명령을 모으고 README에서 연결.
 - 실제 실행의 고정 SHA를 `docs/model_revisions.json`으로 제공해 재현 시 최신 모델 리비전을 새로 선택하지 않도록 안내.
 - 이전 greedy 오류 복구·OOM 보완 도입 절차는 `docs/archive/EXECUTION_HISTORY.md`에 보존.
 - 실험 코드·config·의존성과 기존 run/protocol은 수정하지 않음. 문서 링크·CLI 인자·결과 표·고정 리비전과 기존 실행 무결성만 최소 검증.

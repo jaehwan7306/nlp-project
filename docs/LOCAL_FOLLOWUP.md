@@ -6,9 +6,9 @@
 
 <a id="verify"></a>
 
-## 공개된 결과만 검증하기
+## 모델 없이 검증하기
 
-저장소 전체를 내려받고 `README.md`가 있는 폴더에서 PowerShell을 연다. Python 3.11과 NumPy만 있으면 된다. 이 단계는 모델·GPU·공식 데이터 재다운로드가 필요 없다. 기존 실험용 가상환경이 있으면 마지막 줄만 실행한다.
+저장소 루트의 PowerShell에서 실행한다. Python 3.11과 NumPy만 사용한다. 기존 환경에 NumPy가 있으면 마지막 줄만 실행한다.
 
 ```powershell
 py -3.11 -m venv .venv
@@ -16,17 +16,27 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe verify_results.py
 ```
 
-[검증 코드](../verify_results.py)는 [공개 파일 목록](../results/manifest.json)의 SHA-256, Analysis 4의 Test 입력·설정, 476개 압축 길이 기록, 595개 문맥 해시와 10,115개 판단 기록을 대조한다. 원문 단위 번호와 위치로 문맥을 확인하고 저장된 길이·예측에서 성능표와 신뢰구간 등을 임시 폴더에 다시 계산한다. 이전 결과의 Q8 변화량 차이·자연 길이 지표·앞배치 집계·생성형 자동 점검도 대조한다. 검증이 끝나면 임시 파일은 지워진다. 새 모델 추론이나 토큰 재측정은 하지 않는다.
+**기본 검증**은 네 실행의 저장된 판단 40,460행에서 정확도·Macro-F1·평균 길이·실패를 대조한다. 원문 재사용분이 포함된 행 수다. 파일 해시, 생성형 표시의 합계와 Analysis 2 문서별 짝비교의 신뢰구간도 확인한다. 원문이나 GPU가 필요 없다.
 
-실험 로그의 `numeric checks: False`는 길이 매칭률 90% 목표에 미달했다는 진단이다. 검증이 성공하면 마지막에 `tables verified`와 `generation flags verified`가 표시된다. CSV의 줄바꿈·인코딩이 바뀌면 해시가 달라지므로 원본을 그대로 사용한다.
+**전체 검증**은 [공식 데이터](../data/README.md)로 119문서의 Test 입력을 복원한 다음 수행한다. 이미 공식 파일이 있으면 다운로드를 생략한다.
+
+```powershell
+.\.venv\Scripts\python.exe run_experiment.py fetch-data --dest data/raw
+.\.venv\Scripts\python.exe scripts/restore_contexts.py
+.\.venv\Scripts\python.exe verify_results.py --full
+```
+
+원문 단위 번호와 위치로 추출문 1,186건의 해시를 확인한다. Q8 변화량, 자연 길이 지표, 앞배치 집계, Analysis 3 근거 수준별 오류와 Analysis 4의 예산·성능·근거·신뢰구간 표를 대조한다. 새 모델 추론이나 토큰 재측정은 하지 않는다. 생성형 본문의 반복 여부를 다시 확인하려면 [비공개 요약 연결](../data/README.md)이 필요하다.
+
+`numeric_checks_passed: false`는 목표 매칭률 90% 미달을 뜻한다. 분석은 완료됐다. [전체와 매칭 부분집합 비교](../results/analysis4/report.md#effects)
 
 <a id="start"></a>
 
 ## 1. 실행 순서
 
-처음부터 모델을 실행하려면 [Python·CUDA 환경](REPRODUCIBILITY.md#environment), [데이터 감사와 전처리](REPRODUCIBILITY.md#prepare), [고정 리비전과 모델 다운로드](REPRODUCIBILITY.md#models)를 순서대로 진행한다. 위에서 NumPy만 설치했다면 전체 의존성도 설치한다. 이미 같은 환경을 사용 중이면 기존 가상환경을 유지한다.
+처음부터 모델을 실행하려면 [Python·CUDA 환경](reproduction.md#environment), [데이터 감사와 전처리](reproduction.md#prepare), [고정 리비전과 모델 다운로드](reproduction.md#models)를 순서대로 진행한다. 위에서 NumPy만 설치했다면 전체 의존성도 설치한다. 이미 같은 환경을 사용 중이면 기존 가상환경을 유지한다.
 
-- 새 Test는 저장소의 [검수된 119문서](../results/dataset.json)를 SHA-256으로 확인한 뒤 읽는다. Dev 61문서는 `prepared/dev.json`을 사용하며, 없으면 `prepared/dataset.json`에서 분리한다. 로컬 전처리 결과로 공개 Test의 제외 결정을 자동 변경하지 않는다.
+- 새 Test는 위의 `python scripts/restore_contexts.py`로 만든 `private/restored/dataset.json`을 SHA-256으로 확인한 뒤 읽는다. Dev 61문서는 `prepared/dev.json`을 사용하며, 없으면 `prepared/dataset.json`에서 분리한다.
 - 모델 잠금은 저장소의 [모델 리비전](model_revisions.json)을 `model_lock.json`으로 복사한다. 같은 캐시가 준비돼 있다면 전체 모델을 다시 받을 필요가 없다.
 - IDE에서 프로젝트 루트의 PowerShell 터미널을 사용한다. 실행기는 `runs/paired_*`에 결과를 저장하며 이전 Main의 판단·압축 결과를 가져오지 않는다. 다른 단계의 실험을 끝내야 하는 선행 조건은 없다.
 
@@ -123,6 +133,8 @@ Get-Content .\runs\paired_dev_30pct_61docs_tol5\results\diagnostics.json -Raw -E
 
 ## 3. 중단 후 재개
 
+공개 파일 구조를 바꾸며 결과를 읽는 코드와 소스 해시가 달라졌다. 과거 실행을 재개할 때는 당시 코드와 로컬 실행 폴더를 함께 사용한다. 저장된 결과 확인은 위의 검증 명령으로 끝낼 수 있다. 새 환경에서 재실행할 때는 기존 `runs/`가 없는 별도 프로젝트 사본에서 시작한다.
+
 **새 실행 도중 중단된 경우 똑같은 명령을 다시 입력한다.** 응답 하나를 받을 때마다 저장하므로 Q0까지 끝났다면 Q17부터 이어갈 수 있다. 완료된 단계는 모델을 다시 불러오지 않는다. 실행 도중 파일을 편집하지 않는다. 설정·소스·데이터·환경이 바뀌면 결과를 섞어 쓰지 않는다.
 
 단계별로 진행할 때는 아래를 사용한다. 위의 `test`를 사용했다면 별도로 실행할 필요가 없다.
@@ -165,18 +177,13 @@ Q8 반복은 가설 배정 시드만 바꾸며 이번 Analysis 4와 독립적으
 
 ## 5. 기존 결과와 수동 검토
 
-아래 명령은 기존 자연 길이 결과를 읽어 `runs/followup_existing/`에 표와 검토 양식을 만든다. 모델 추론은 하지 않으며 기존 코드의 환경 확인을 위해 `model_lock.json`이 필요하다. 이 검토 양식의 180건은 아직 사람의 오류 판정이 끝나지 않았다.
+위의 공식 입력 복원이 끝나면 자연 길이 지표와 Q8·앞배치 표를 `runs/followup_existing/`에 다시 만들 수 있다. GPU와 모델 잠금 파일은 사용하지 않는다.
 
 ```powershell
 .\.venv\Scripts\python.exe run_followup.py existing
 ```
 
-- `natural_metrics.csv`에서 Original 및 Q0·Q8·Q17의 성능, 길이, 시간, 실패율과 추출형 GEPR을 함께 확인한다.
-- `front_metrics.csv`에는 Gold 근거 앞배치 실험을 따로 정리했다. 자연 순서와 실행 GPU가 다르므로 주의한다.
-- `difference_of_changes.csv`와 `subset_effects.csv`는 기존 Q8 시드 42 기준이다.
-- `review/read.html`을 브라우저로 열고 원문과 요약을 대조한다. 시드 42로 뽑은 같은 30문서를 생성형 두 방법과 Q0·Q8·Q17에 공통 사용한 180건이다. 방법 이름과 정답은 표시하지 않는다.
-- `review/review.csv`에서 같은 번호에 오류가 있으면 1, 없으면 0을 기록한다. `hallucination`은 원문에 없는 사실 추가, `repetition`은 불필요한 반복, `truncation`은 미완결 출력, `omission`은 주요 조건 등의 누락, `distortion`은 의미·범위 변경이다. 중복 표시할 수 있고 미검토 항목은 비워 둔다.
-- CSV를 UTF-8로 저장한 뒤 위 명령을 다시 실행하면 기존 검토 입력은 보존하고 다섯 항목을 모두 채운 행만 `review/review_summary.csv`에 집계한다. `review/key.csv`는 검토 후 확인한다. 이 표본은 기존 자연 길이 출력이므로 길이 강제가 오류를 늘렸다는 근거로 쓸 수 없다.
+사람이 검토할 원문과 생성형 요약문 180건이 필요할 때만 `existing --runs runs` 또는 `existing --generated private/generated.jsonl`로 실행한다. 검토 입력을 보존하며 다섯 항목을 모두 채운 행만 집계한다. [검토 기준과 작업 순서](next_steps.md)
 
 ## 저장 기록과 공개 범위
 

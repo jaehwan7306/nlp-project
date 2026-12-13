@@ -242,7 +242,10 @@ def parser():
     cli.add_argument("--debug", action="store_true")
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="inspect CUDA, cached shards, input sizes and Q8 assignment, no inference")
-    commands.add_parser("existing", help="summarize previous results and prepare a blind manual review, no inference")
+    existing = commands.add_parser("existing", help="summarize saved results and optionally prepare a blind review")
+    group = existing.add_mutually_exclusive_group()
+    group.add_argument("--generated", type=Path, help="private summary archive, validated against the index")
+    group.add_argument("--runs", type=Path, help="private folder containing the three original runs")
     for name in ("dev", "test", "q8"):
         sub = commands.add_parser(name)
         options = ["plan", "compress"]
@@ -280,7 +283,7 @@ def main(argv=None):
             check()
         elif args.command == "existing":
             from .existing import prepare
-            prepare()
+            prepare(args.generated, args.runs)
         elif args.step == "all":
             # Separate Python processes free CUDA allocations before loading the other model.
             phases = ["compress", "judge", "analyze"]
